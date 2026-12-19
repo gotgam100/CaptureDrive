@@ -8,7 +8,7 @@
   </p>
 
   <p>
-    <sub>macOS 13+ &nbsp;·&nbsp; Universal (Apple Silicon & Intel) &nbsp;·&nbsp; 한국어 / English</sub>
+    <sub>macOS 13+ &nbsp;·&nbsp; Universal (Apple Silicon & Intel) &nbsp;·&nbsp; 한국어 / English &nbsp;·&nbsp; MIT License</sub>
   </p>
 </div>
 
@@ -99,9 +99,9 @@
 
 ---
 
-## 📜 오픈소스
+## 📜 라이선스 및 오픈소스
 
-아래 오픈소스 덕분에 만들 수 있었습니다.
+CaptureDrive는 **[MIT 라이선스](LICENSE)**로 배포됩니다. 아래 오픈소스 덕분에 만들 수 있었습니다.
 
 | 오픈소스 | 쓰임 | 라이선스 |
 |:---|:---|:---|
@@ -133,10 +133,10 @@ CaptureDrive is a Mac app that saves the file list and small previews of your ex
 - Add notes and tags, and export a summary (.md) or file list (.csv)
 - Update to new versions right inside the app
 
-macOS 13 or later, Apple Silicon and Intel. The first public release is in preparation.
+macOS 13 or later, Apple Silicon and Intel. The first public release is in preparation. Released under the [MIT License](LICENSE).
 
 </details>
 
 <div align="center">
-  <p><sub>© 2026 Seunghwa Baek</sub></p>
+  <p><sub>© 2026 Seunghwa Baek · MIT License</sub></p>
 </div>

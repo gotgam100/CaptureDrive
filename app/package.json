@@ -2,6 +2,7 @@
   "name": "capturedrive",
   "private": true,
   "version": "0.9.0",
+  "license": "MIT",
   "scripts": { "tauri": "tauri", "build": "tauri build --bundles app" },
   "devDependencies": { "@tauri-apps/cli": "^2" }
 }
