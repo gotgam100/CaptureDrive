@@ -25,6 +25,9 @@ if [[ $PUBLISH == 1 ]]; then
   ! gh release view "v$VERSION" --repo "$REPO" >/dev/null 2>&1 || { echo "✗ v$VERSION 은 이미 올라가 있어요"; exit 1; }
 fi
 
+echo "▶ 오픈소스 라이선스 모음"
+python3 scripts/licenses.py
+
 echo "▶ 시험"
 (cd src-tauri && cargo test --release)
 
@@ -35,7 +38,8 @@ BUNDLE=src-tauri/target/universal-apple-darwin/release/bundle
 APP="$BUNDLE/macos/CaptureDrive.app"
 DMG="$BUNDLE/dmg/CaptureDrive_${VERSION}_universal.dmg"
 codesign --verify --deep --strict "$APP"
-codesign -dv --verbose=2 "$APP" 2>&1 | grep -q "Authority=Developer ID Application" || { echo "✗ Developer ID로 서명되지 않았어요"; exit 1; }
+SIGNED=$(codesign -dv --verbose=2 "$APP" 2>&1)
+[[ "$SIGNED" == *"Authority=Developer ID Application"* ]] || { echo "✗ Developer ID로 서명되지 않았어요"; exit 1; }
 
 echo "▶ 애플 공증 (몇 분 걸려요)"
 xcrun notarytool submit "$DMG" --keychain-profile "$PROFILE" --wait

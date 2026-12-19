@@ -4,11 +4,11 @@
   <p><b>연결하지 않아도 훑어보는 외장하드 목록(beta)</b></p>
 
   <p>
-    <img src="docs/download-badge.svg" height="28" alt="다운로드: 공개 준비 중">
+    <a href="https://github.com/gotgam100/CaptureDrive/releases/latest"><img src="docs/download-badge.svg" height="28" alt="최신 버전 다운로드 (.DMG)"></a>
   </p>
 
   <p>
-    <sub>macOS 13+ &nbsp;·&nbsp; Universal (Apple Silicon & Intel) &nbsp;·&nbsp; 한국어 / English &nbsp;·&nbsp; MIT License</sub>
+    <sub>macOS 13+ &nbsp;·&nbsp; Universal (Apple Silicon & Intel) &nbsp;·&nbsp; Apple 공식 공증(Notarized) &nbsp;·&nbsp; 한국어 / English &nbsp;·&nbsp; MIT License</sub>
   </p>
 </div>
 
@@ -83,11 +83,14 @@
 |:---|:---|
 | **지원 사항** | macOS 13 (Ventura) 이상 · Apple Silicon / 인텔 |
 | **언어** | 한국어, 영어 |
-| **배포** | 첫 공개 버전 준비 중 |
+| **보안 검증** | Apple 공식 공증(Notarized) 완료 |
 
 </div>
 
-첫 공개 버전이 나오면 이곳에서 `.dmg`를 받을 수 있습니다.
+### 🚀 설치 방법
+1. [최신 버전](https://github.com/gotgam100/CaptureDrive/releases/latest)에서 `.dmg` 파일을 받습니다.
+2. 내려받은 파일을 열고 **CaptureDrive** 아이콘을 **Applications** 폴더로 끌어 놓습니다.
+3. CaptureDrive를 켜고 외장하드를 연결한 뒤 **기록**을 누릅니다. 맥이 외장하드 접근을 물어보면 허용해 주세요.
 
 ---
 
@@ -101,7 +104,7 @@
 
 ## 📜 라이선스 및 오픈소스
 
-CaptureDrive는 **[MIT 라이선스](LICENSE)**로 배포됩니다. 아래 오픈소스 덕분에 만들 수 있었습니다.
+CaptureDrive는 **[MIT 라이선스](LICENSE)**로 배포됩니다. 아래 오픈소스 덕분에 만들 수 있었습니다. 각 라이선스 전문은 앱 안에 함께 들어 있습니다.
 
 | 오픈소스 | 쓰임 | 라이선스 |
 |:---|:---|:---|
@@ -133,7 +136,7 @@ CaptureDrive is a Mac app that saves the file list and small previews of your ex
 - Add notes and tags, and export a summary (.md) or file list (.csv)
 - Update to new versions right inside the app
 
-macOS 13 or later, Apple Silicon and Intel. The first public release is in preparation. Released under the [MIT License](LICENSE).
+macOS 13 or later, Apple Silicon and Intel. [Download the latest version](https://github.com/gotgam100/CaptureDrive/releases/latest). Released under the [MIT License](LICENSE).
 
 </details>
 
