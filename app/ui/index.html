@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>CaptureDrive</title>
+<link rel="stylesheet" href="style.css">
+<body>
+<aside data-tauri-drag-region>
+  <div id="all"></div>
+  <h6 data-tauri-drag-region><span id="drv"></span><span id="recall"></span><button id="listed" aria-haspopup="menu"></button></h6>
+  <nav id="drives"></nav>
+  <nav id="tags"></nav>
+  <div id="gear"><button class="all" data-act="prefs"></button></div>
+</aside>
+<main>
+  <header data-tauri-drag-region>
+    <button class="ico" id="back"></button>
+    <button class="ico" id="fwd"></button>
+    <h1 id="title" data-tauri-drag-region></h1>
+    <button class="btn" id="date" aria-haspopup="menu"></button>
+    <div class="seg" id="views" role="group"></div>
+    <div class="seg" id="tools" role="toolbar"></div>
+    <div class="search" id="searchbox"><button id="finder" aria-expanded="false"></button><input id="q" type="text" spellcheck="false" autocomplete="off"></div>
+  </header>
+  <div id="chips" class="chips" hidden></div>
+  <div id="strip" class="strip" hidden></div>
+  <section id="body"></section>
+  <div id="msg" role="alert" hidden><span></span><button class="link"></button></div>
+  <footer id="stat"></footer>
+</main>
+<div id="menu" role="menu" hidden></div>
+<dialog id="ask"><p></p><small></small><form method="dialog"><button class="btn" value=""></button><button class="btn danger" value="y"></button></form></dialog>
+<dialog id="pick"></dialog>
+<dialog id="prefs"></dialog>
+<dialog id="export"></dialog>
+<dialog id="update"></dialog>
+<input type="file" id="file" accept="image/*" hidden>
+<script src="lang.js"></script>
+<script src="icons.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

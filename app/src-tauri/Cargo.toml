@@ -1,0 +1,37 @@
+[package]
+name = "capturedrive"
+version = "0.9.0"
+edition = "2021"
+default-run = "capturedrive"
+
+[lib]
+name = "capturedrive_lib"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-updater = "2"
+serde_json = "1"
+rusqlite = { version = "0.32", features = ["bundled", "functions"] }
+unicode-normalization = "0.1"
+plist = "1"
+dirs = "5"
+cfb = "0.10"
+base64 = "0.22"
+libc = "0.2"
+sha2 = "0.11"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2-foundation = { version = "0.3", features = ["NSUserDefaults", "NSString", "NSArray"] }
+
+[dev-dependencies]
+tiny_http = "0.12"
+tempfile = "3"
+
+[profile.release]
+strip = true
+lto = "thin"

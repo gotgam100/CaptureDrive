@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>다모여 외장하드</title>
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#1e1f21);--side:light-dark(#f3f3f4,#27282b);--line:light-dark(#dcdde0,#3a3b3f);
+  --fg:light-dark(#1b1c1e,#ececee);--mut:light-dark(#62656b,#a2a5ab);--hover:light-dark(#ececef,#323338);
+  --on:light-dark(#dbe8fd,#24406b);--on-fg:light-dark(#0b3f8a,#d6e5ff);
+  --warn:light-dark(#b46a00,#f0ae4a);--warn-bg:light-dark(#fdf0d9,#43330f);--ok:light-dark(#2c8a4b,#62c583);--bad:light-dark(#b3261e,#ff9d94);--void:light-dark(#7c8087,#85888f);--diff:light-dark(#a1368f,#e59ad6)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;height:100vh;display:flex;flex-direction:column;background:var(--bg);color:var(--fg);font:13px/1.45 -apple-system,"Apple SD Gothic Neo",sans-serif}
+button,select{font:inherit;color:inherit}
+button{border:0;background:none;border-radius:6px;padding:4px 8px;text-align:left;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+button:hover{background:var(--hover)}
+button:focus-visible,select:focus-visible{outline:2px solid var(--on-fg);outline-offset:-2px}
+.box{border:1px solid var(--line)}
+.on,.on:hover{background:var(--on);color:var(--on-fg)}
+.mut{color:var(--mut);font-size:12px}
+.nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row{display:flex;align-items:center;gap:6px;width:100%;min-width:0}
+.num{font-variant-numeric:tabular-nums}
+header{flex:none;display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line)}
+header h1{font-size:14px;font-weight:600;margin:0 12px 0 0}
+#job{flex:1;min-width:0;display:flex;align-items:center;gap:8px}
+#job .bad{color:var(--bad)}
+#body{flex:1;min-height:0;display:flex}
+#side{flex:0 0 260px;width:260px;overflow:hidden auto;border-right:1px solid var(--line);background:var(--side);padding:8px}
+.drive{margin-bottom:14px}
+.drive h2{flex:1;min-width:0;display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;margin:0}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.thumb{flex:none;width:44px;height:44px;padding:0;border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.thumb .ic{width:22px;height:22px}
+.about{flex:1;min-width:0}
+.cap{margin-left:auto;padding-right:2px;white-space:nowrap}
+.bar{height:6px;margin-top:3px;border-radius:3px;overflow:hidden;background:light-dark(#d3d5d9,#44464b)}
+.bar i{display:block;height:100%;background:light-dark(#2f6fd6,#5b96ee)}
+.bar.full i{background:var(--warn)}
+.bar.big{height:14px;margin:4px 0 2px;border-radius:5px}
+.i{flex:none;padding:3px;display:flex}
+.fold{display:flex;align-items:center;gap:3px;padding:1px 6px 1px 0}
+.fold .ic{width:12px;height:12px}
+.fold[aria-expanded=true] .ic{transform:rotate(90deg)}
+#info{width:420px;max-height:calc(100vh - 40px);overflow:auto;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+#info h2{font-size:16px;margin:0 0 12px;overflow-wrap:anywhere}
+#info img{display:block;width:100%;max-height:260px;object-fit:contain;border-radius:8px;background:var(--side)}
+#info dl{display:grid;grid-template-columns:84px 1fr;gap:6px 10px;margin:16px 0}
+#info dt{color:var(--mut)}
+#info dd{margin:0;overflow-wrap:anywhere;user-select:text}
+#info label{display:block;color:var(--mut);margin-bottom:6px}
+#info textarea{display:block;width:100%;height:64px;resize:vertical;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+.live{width:8px;height:8px;border-radius:50%;background:var(--ok);flex:none}
+.rec{flex:none;font-size:12px;padding:1px 8px}
+.df{flex:none;font-size:11px;line-height:1.5;border:1px solid currentColor;border-radius:4px;padding:0 4px;color:var(--mut)}
+.df.only{color:var(--ok)}
+.df.changed{color:var(--diff)}
+.date{padding-left:14px;flex:1}
+.del{flex:none;padding:4px;display:flex}
+.no{flex:none;font-size:11px;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+#main{flex:1 1 0;min-width:0;overflow:hidden;display:flex}
+#main.v{flex-direction:column}
+.pane{flex:1 1 0;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column}
+#main.h .pane+.pane{border-left:1px solid var(--line)}
+#main.v .pane+.pane{border-top:1px solid var(--line)}
+.ph{flex:none;width:100%;border-radius:0;padding:8px 12px;border-bottom:1px solid var(--line)}
+.ph b{display:block;font-weight:600}
+.ph .mut{display:block}
+#main.h .pane.act .ph,#main.v .pane.act .ph{background:var(--on)}
+#main.h .pane.act .ph b,#main.v .pane.act .ph b{color:var(--on-fg)}
+.cols{flex:1;min-height:0;display:flex;overflow:auto hidden}
+.col{flex:0 0 220px;min-width:0;overflow:hidden auto;border-right:1px solid var(--line);padding:6px}
+.ic{flex:none;width:15px;height:15px;color:var(--mut)}
+.row.void .nm,.row.void .ic,.void-text{color:var(--void)}
+.memo-ic{color:var(--fg)}
+.memo-text{white-space:pre-wrap}
+#menu{position:fixed;z-index:5;min-width:170px;padding:5px;border:1px solid var(--line);border-radius:8px;background:var(--bg);box-shadow:0 8px 28px rgb(0 0 0/.25)}
+#menu button{display:block;width:100%}
+#del{width:360px;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg)}
+#del p{margin:0 0 8px;overflow-wrap:anywhere}
+#del .row{margin-top:14px;justify-content:flex-end}
+.danger,.danger:hover{background:light-dark(#b3261e,#a3312a);color:#fff}
+#memo{width:320px;margin:0;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--fg);box-shadow:0 8px 28px rgb(0 0 0/.25)}
+#memo::backdrop{background:none}
+#memo label{display:block;font-weight:600;margin-bottom:8px;overflow-wrap:anywhere}
+#memo textarea{display:block;width:100%;height:110px;resize:vertical;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px}
+#memo .row{margin-top:10px;justify-content:flex-end}
+.dot{flex:none;width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.info{padding:14px}
+.info dt{color:var(--mut);font-size:12px}
+.info dd{margin:0 0 10px;overflow-wrap:anywhere}
+.pf{flex:none;padding:6px 12px;border-top:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.empty{padding:32px 20px;color:var(--mut);max-width:460px}
+#big{flex:1;min-width:0;overflow:auto;padding:14px 18px}
+.bigs{display:flex;flex-wrap:wrap;gap:24px;margin-top:14px}
+.bigs section{flex:1 1 320px;min-width:0}
+.bigs h2{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;margin:0 0 8px}
+.bigs input{width:80px;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:3px 6px}
+.bigs .nm>span{display:block;overflow:hidden;text-overflow:ellipsis}
+#dups{flex:1;min-width:0;overflow:auto;padding:14px 18px}
+.grp{border-bottom:1px solid var(--line);padding:14px 0}
+.grp h3{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600;margin:0;overflow-wrap:anywhere}
+.tag{flex:none;font-size:12px;font-weight:400;border-radius:5px;padding:1px 7px;background:var(--hover);color:var(--mut)}
+.tag.hi{background:var(--warn-bg);color:var(--warn)}
+.place{display:flex;gap:10px;align-items:baseline;padding:3px 0}
+.place label{display:flex;gap:8px;align-items:baseline;flex:1;min-width:0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header>
+  <h1>다모여 외장하드</h1>
+  <div id="modes" class="row" style="width:auto" role="group" aria-label="화면 나누기"></div>
+  <button id="swapBtn" class="box">자리 바꾸기</button>
+  <button id="cmpBtn" class="box">비교</button>
+  <div id="job" role="status"></div>
+  <button id="bigBtn" class="box"></button>
+  <button id="dupBtn" class="box"></button>
+</header>
+<div id="body">
+  <nav id="side" aria-label="외장하드와 확인한 날짜"></nav>
+  <main id="main"></main>
+  <section id="dups" aria-label="중복 후보" hidden></section>
+  <section id="big" aria-label="큰 파일 찾기" hidden></section>
+</div>
+<div id="menu" role="menu" hidden></div>
+<dialog id="del" aria-labelledby="delName">
+  <p id="delName" style="font-weight:600"></p>
+  <p>지운 기록은 되돌릴 수 없어요. 외장하드의 파일과 직접 쓴 메모는 지워지지 않아요.</p>
+  <div id="delErr" role="alert" style="color:var(--bad)"></div>
+  <div class="row"><button type="button" id="delCancel" autofocus>취소</button><button type="button" id="delOk" class="danger">기록 지우기</button></div>
+</dialog>
+<dialog id="info" aria-labelledby="infoName">
+  <h2 id="infoName"></h2>
+  <div id="infoPhoto"></div>
+  <input type="file" id="photoFile" accept="image/*" hidden>
+  <div class="row" style="margin-top:8px"><button type="button" id="photoAdd" class="box"></button><button type="button" id="photoDel" class="box">사진 지우기</button><span id="photoBusy" class="mut" role="status"></span></div>
+  <dl id="infoList"></dl>
+  <label for="infoNote">메모 (실제 크기, 색, 보관 장소 등)</label>
+  <textarea id="infoNote" maxlength="2000"></textarea>
+  <div id="infoErr" role="alert" style="color:var(--bad)"></div>
+  <div class="row" style="margin-top:12px;justify-content:flex-end"><button type="button" id="infoClose" class="on" autofocus>닫기</button></div>
+</dialog>
+<dialog id="memo" aria-labelledby="memoName">
+  <form id="memoForm">
+    <label for="memoText" id="memoName"></label>
+    <textarea id="memoText" maxlength="2000" placeholder="메모"></textarea>
+    <div id="memoErr" class="mut" role="alert" style="color:var(--bad)"></div>
+    <div class="row"><button type="button" id="memoCancel">취소</button><button type="submit" class="on">저장</button></div>
+  </form>
+</dialog>
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, cls, ...kids) => { const e = document.createElement(tag); if (cls) e.className = cls; e.append(...kids.filter(k => k != null && k !== false)); return e; };
+const btn = (cls, fn, ...kids) => { const b = el('button', cls, ...kids); b.type = 'button'; b.onclick = fn; return b; };
+const PATHS = {
+  folder: 'M1.5 4a1 1 0 0 1 1-1h3.3l1.4 1.5h6.3a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z',
+  file: 'M3.5 1.5h5.5l3.5 3.5v9.500h-9z M9 1.500v3.500h3.500', next: 'M6 4l4 4-4 4', close: 'M4.5 4.5l7 7M11.5 4.5l-7 7',
+  info: 'M8 1.700a6.300 6.300 0 1 0 0 12.600a6.300 6.300 0 1 0 0-12.600z M8 7.300v3.800 M8 4.700v1.100',
+  camera: 'M1.500 4.500h3l1.200-1.800h4.600l1.200 1.800h3v8.500h-13z M8 6.300a2.300 2.300 0 1 0 0 4.600a2.300 2.300 0 1 0 0-4.600z',
+  memo: 'M2.5 2.500h11v8h-5.500l-3 3v-3h-2.500z M5 5.500h6 M5 7.800h4',
+};
+function icon(name) {
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 16 16'); s.setAttribute('class', 'ic'); s.setAttribute('aria-hidden', 'true');
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  for (const [k, v] of Object.entries({ d: PATHS[name], fill: 'none', stroke: 'currentColor', 'stroke-width': '1.2', 'stroke-linejoin': 'round' })) p.setAttribute(k, v);
+  s.append(p); return s;
+}
+const num = n => n.toLocaleString('ko-KR');
+function size(n) {  // 파인더와 같은 1000 단위
+  const u = ['바이트', 'KB', 'MB', 'GB', 'TB', 'PB']; let i = 0;
+  while (n >= 999.5 && i < u.length - 1) { n /= 1000; i++; }
+  return (i < 2 ? Math.round(n) : n.toFixed(i > 2 ? 2 : 1)) + ' ' + u[i];
+}
+const two = n => String(n).padStart(2, '0');
+const day = t => { if (t == null) return '–'; const d = new Date(t * 1000); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`; };
+const clock = t => { const d = new Date(t * 1000); return `${two(d.getHours())}:${two(d.getMinutes())}`; };
+async function api(path, opts) {
+  let r;
+  try { r = await fetch(path, opts); } catch (e) { throw new Error('프로그램이 꺼져 있어요. 다시 실행해 주세요.'); }
+  const j = await r.json();
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+
+let state = { drives: [], dups: 0, job: { running: false } };
+let mode = '1', active = 0, view = 'tree', notice = '';
+const isVoid = x => x.is_dir && !x.files && !x.blocked;  // 안에 파일이 하나도 없는 폴더
+const latestOf = d => d.scans[0];
+function findScan(id) { for (const d of state.drives) for (const s of d.scans) if (s.id === id) return { d, s }; return null; }
+
+// ── 파일트리 한 칸 ──
+class Pane {
+  constructor(i) {
+    this.i = i; this.scan = null; this.turn = 0; this.goal = null;
+    this.head = btn('ph', () => { active = i; paint(); });
+    this.cols = el('div', 'cols'); this.foot = el('div', 'pf mut');
+    this.el = el('section', 'pane', this.head, this.cols, this.foot);
+    this.clear();
+  }
+  clear() {
+    this.turn++; this.goal = null; this.scan = null; this.path = []; this.foot.textContent = this.foot.title = '';
+    this.cols.replaceChildren(el('p', 'empty', '왼쪽에서 확인한 날짜를 누르면 파일트리가 여기에 열려요.'));
+  }
+  // ids: 차례로 열어 둘 항목의 번호
+  async open(scan, ids = []) {
+    const turn = ++this.turn;
+    this.goal = ids; this.scan = scan; this.path = []; this.cols.replaceChildren(); this.foot.textContent = this.foot.title = ''; paint(); syncCompare(this);
+    try {
+      await this.column(0, 0, ids[0], turn);
+      for (let j = 0; j < ids.length; j++) {
+        const b = this.cols.children[j]?.querySelector(`[data-id="${ids[j]}"]`);
+        if (turn !== this.turn || !b) return;
+        b.scrollIntoView({ block: 'nearest' });
+        await this.pick(j, b, turn, ids[j + 1]);
+      }
+      if (turn === this.turn) this.goal = null;
+    } catch (e) { this.fail(e, turn); }
+  }
+  // 지금 열려 있거나 여는 중인 위치
+  where() { return this.goal ?? [...this.cols.querySelectorAll('.on')].map(b => +b.dataset.id); }
+  fail(e, turn) { if (turn === this.turn) this.cols.append(el('p', 'empty', e.message)); }
+  // until: 이 번호가 나올 때까지 이어서 불러온다
+  async column(depth, parent, until, turn) {
+    const col = el('div', 'col'), prefix = this.path.slice(0, depth); let offset = 0;
+    const load = async () => {
+      const r = await api(`/api/children?scan=${this.scan}&parent=${parent}&offset=${offset}&vs=${versus(this) || 0}`);
+      if (turn !== this.turn) return false;
+      offset += r.items.length;
+      for (const x of r.items) {
+        const b = btn('row', () => { active = this.i; this.goal = null; paint(); const t = ++this.turn; this.pick(depth, b, t).catch(e => this.fail(e, t)); },
+          icon(x.is_dir ? 'folder' : 'file'), el('span', 'nm', x.name));
+        b.dataset.id = x.id; b.item = x; x.path = [...prefix, x.name].join('/');
+        if (isVoid(x)) b.classList.add('void');
+        b.oncontextmenu = e => openMenu(this.scan, x, e);
+        if (x.dup) { const d = el('span', 'dot'); d.setAttribute('role', 'img'); d.setAttribute('aria-label', '중복 후보 있음'); d.title = '중복 후보 있음'; b.append(d); }
+        if (x.diff) b.append(el('span', 'df ' + x.diff, DIFF[x.diff][0]));
+        if (x.is_dir) b.append(icon('next'));
+        markMemo(b); col.append(b);
+      }
+      if (r.more) {
+        const m = btn('row mut', async () => { m.remove(); try { await load(); } catch (e) { this.fail(e, this.turn); } }, '더 보기');
+        if (until && !col.querySelector(`[data-id="${until}"]`)) return load();
+        col.append(m);
+      }
+      return true;
+    };
+    if (!await load()) return;
+    if (!offset) col.append(el('p', 'mut', '비어 있어요.'));
+    this.cols.append(col);
+  }
+  async pick(depth, b, turn, until) {
+    const x = b.item;
+    while (this.cols.children.length > depth + 1) this.cols.lastChild.remove();
+    for (const o of b.parentElement.querySelectorAll('.on')) { o.classList.remove('on'); o.removeAttribute('aria-current'); }
+    b.classList.add('on'); b.setAttribute('aria-current', 'true');
+    this.path = this.path.slice(0, depth).concat(x.name);
+    this.paintFoot(x);
+    if (x.is_dir) await this.column(depth + 1, x.id, until, turn);
+    else {
+      const dl = el('dl', 'info');
+      for (const [k, v] of [['이름', x.name], ['용량', size(x.size)], ['저장 날짜', `${day(x.mtime)} ${clock(x.mtime)}`], ['중복', x.dup ? '후보 있음' : '없음'], ...(versus(this) ? [['비교', x.diff ? DIFF[x.diff][1] : '같음']] : []), ['메모', x.memo || '없음']]) dl.append(el('dt', '', k), el('dd', '', v));
+      dl.lastChild.className = 'memo-text';
+      this.cols.append(el('div', 'col', dl));
+    }
+    if (turn === this.turn) this.cols.scrollLeft = this.cols.scrollWidth;
+  }
+  paintFoot(x) {
+    const f = findScan(this.scan);
+    this.foot.textContent = [isVoid(x) ? '비어 있는 폴더' : size(x.size), x.is_dir && !isVoid(x) && `파일 ${num(x.files)}개`, x.mtime != null && day(x.mtime),
+      [f?.d.name, ...this.path].join(' › '), x.memo && `메모: ${x.memo.replace(/\s+/g, ' ')}`].filter(Boolean).join(' · ');
+    this.foot.title = this.foot.textContent;
+  }
+  // 저장한 메모를 열려 있는 줄에 바로 반영한다
+  applyMemo(path, text) {
+    for (const b of this.cols.querySelectorAll('[data-id]')) {
+      if (b.item.path !== path) continue;
+      b.item.memo = text; markMemo(b);
+      if (b.item.path === this.path.join('/')) {
+        this.paintFoot(b.item);
+        const dd = this.cols.querySelector('.memo-text'); if (dd) dd.textContent = text || '없음';
+      }
+    }
+  }
+  paintHead() {
+    const f = findScan(this.scan);
+    this.el.classList.toggle('act', this.i === active);
+    this.head.setAttribute('aria-pressed', this.i === active);
+    const n = mode === '1' ? '' : `${this.i + 1}. `;
+    const c = versus(this) && counts?.[this.scan];
+    this.head.replaceChildren(
+      el('b', '', f ? `${n}${f.d.name} · ${day(f.s.scanned_at)} ${clock(f.s.scanned_at)}` : `${n}비어 있음`),
+      el('span', 'mut num', f ? [`${size(f.s.used)} / ${size(f.s.total)} 사용`, `파일 ${num(f.s.files)}개`, f.s.unreadable && `읽지 못한 항목 ${num(f.s.unreadable)}개`, c && (c.only || c.changed ? `여기에만 ${num(c.only)}개, 바뀜 ${num(c.changed)}개` : '여기에만 있거나 바뀐 항목 없음')].filter(Boolean).join(' · ') : '누른 뒤 왼쪽에서 날짜를 고르세요'));
+  }
+}
+
+// ── 같은 외장하드의 두 날짜 비교 ──
+const DIFF = { only: ['여기만', '이 날짜에만 있음'], changed: ['바뀜', '용량이나 날짜가 다름'], inside: ['차이', '안에 다른 항목이 있음'] };
+let comparing = false, compareKey = '', counts = null;
+const sameDrive = () => { const [a, b] = panes.map(p => findScan(p.scan)); return mode !== '1' && a && b && a.d === b.d; };
+// 비교 중이면 상대 칸의 기록, 아니면 null
+function versus(pane) { const other = panes[1 - pane.i]; return comparing && sameDrive() && other.scan !== pane.scan ? other.scan : null; }
+// 비교하는 두 기록이 달라졌으면 표시를 새로 붙인다. opening: 이미 새로 여는 중인 칸
+function syncCompare(opening) {
+  const key = versus(panes[0]) ? panes.map(p => p.scan).sort((a, b) => a - b).join() : '';
+  if (key === compareKey) return;
+  compareKey = key; counts = null;
+  for (const p of panes) if (p !== opening && p.scan) p.open(p.scan, p.where());
+  if (key) loadCounts(key);
+}
+async function loadCounts(key) {
+  const [a, b] = key.split(',');
+  try { const r = await api(`/api/diff?a=${a}&b=${b}`); if (key === compareKey) counts = r; } catch (e) { if (key === compareKey) notice = e.message; }
+  paint();
+}
+function swap() {
+  panes.reverse(); panes.forEach((p, i) => p.i = i); active = 1 - active;
+}
+
+const panes = [new Pane(0), new Pane(1)];
+
+// ── 우클릭 메뉴 ──
+function openMenu(scan, x, e) {
+  e.preventDefault();
+  const m = $('menu'), { clientX: left, clientY: top } = e;
+  const item = (text, fn) => { const b = btn('', () => { closeMenu(); fn(); }, text); b.setAttribute('role', 'menuitem'); return b; };
+  m.replaceChildren(item(x.memo ? '메모 고치기' : '메모 쓰기', () => openMemo(scan, x, left, top)));
+  if (findScan(scan)?.d.connected) m.append(item('Finder에서 위치 보기', () => reveal(scan, x)));
+  m.hidden = false;
+  m.style.left = Math.max(8, Math.min(left, innerWidth - m.offsetWidth - 8)) + 'px';
+  m.style.top = Math.max(8, Math.min(top, innerHeight - m.offsetHeight - 8)) + 'px';
+  m.firstChild.focus();
+}
+const closeMenu = () => { $('menu').hidden = true; };
+addEventListener('pointerdown', e => { if (!$('menu').contains(e.target)) closeMenu(); }, true);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+addEventListener('wheel', closeMenu, { passive: true });
+addEventListener('resize', closeMenu);
+addEventListener('blur', closeMenu);
+async function reveal(scan, x) {
+  notice = '';
+  try { await api('/api/reveal', { method: 'POST', body: JSON.stringify({ scan, node: x.id }) }); } catch (e) { notice = e.message; }
+  paintJob();
+}
+
+// ── 기록 지우기 ──
+let delFor = null;
+function askDelete(d, s) {
+  delFor = s.id; $('delErr').textContent = ''; $('delOk').disabled = false;
+  $('delName').textContent = `${d.name}의 ${day(s.scanned_at)} ${clock(s.scanned_at)} 기록을 지울까요?`;
+  $('del').showModal();
+}
+$('delCancel').onclick = () => $('del').close();
+$('delOk').onclick = async () => {
+  $('delOk').disabled = true;
+  try {
+    await api('/api/delete', { method: 'POST', body: JSON.stringify({ scan: delFor }) });
+    for (const p of panes) if (p.scan === delFor) p.clear();
+    syncCompare();
+    $('del').close();
+    await refresh(); reopen();
+  } catch (e) { $('delErr').textContent = e.message; $('delOk').disabled = false; }
+};
+
+// ── 외장하드 정보와 사진 ──
+let infoFor = null;  // 열어 둔 외장하드의 uuid
+const infoDrive = () => state.drives.find(d => d.uuid === infoFor);
+function driveImg(d) {
+  const i = el('img'); i.src = `/api/photo?uuid=${encodeURIComponent(d.uuid)}&v=${d.photo}`; i.alt = `${d.name} 사진`; return i;
+}
+// 사용한 만큼 채운 막대. 빈 부분이 남은 용량이다.
+function usageBar(s, cls = '') {
+  const rate = s.total ? Math.min(1, s.used / s.total) : 0, fill = el('i'); fill.style.width = rate * 100 + '%';
+  const b = el('div', `bar ${cls}` + (rate >= .9 ? ' full' : ''), fill);
+  b.title = `${Math.round(rate * 100)}% 사용 · ${size(s.total - s.used)} 남음 / ${size(s.total)} (${day(s.scanned_at)} 기준)`;
+  b.setAttribute('role', 'img'); b.setAttribute('aria-label', b.title); return b;
+}
+function openInfo(d) {
+  infoFor = d.uuid; $('infoNote').value = d.note; $('infoErr').textContent = ''; paintInfo(d); $('info').showModal();
+}
+function paintInfo(d) {
+  const x = d.info, s = latestOf(d), first = d.scans[d.scans.length - 1];
+  $('infoName').textContent = d.name;
+  $('infoPhoto').replaceChildren(d.photo ? driveImg(d) : '');
+  $('photoAdd').textContent = d.photo ? '사진 바꾸기' : '사진 넣기'; $('photoDel').hidden = !d.photo;
+  $('infoList').replaceChildren(...[
+    ['연결', d.connected ? '지금 연결됨' : '연결 안 됨'],
+    ['제품명', x.product || (x.bus ? '외장하드가 알려 주지 않음' : '다음에 연결하면 채워져요')],
+    ['종류', x.kind],
+    ['전체 용량', x.device_size ? size(x.device_size) : x.volume_size ? size(x.volume_size) : s && size(s.total)],
+    ['남은 용량', s && el('div', '', usageBar(s, 'big'), `${size(s.total - s.used)} 남음, ${size(s.used)} 사용 (${day(s.scanned_at)} 기준)`)],
+    ['파일 수', s && `${num(s.files)}개`],
+    ['연결 방식', x.bus], ['디스크 형식', x.format], ['일련번호', x.serial],
+    ['기록', s ? `${num(d.scans.length)}개 (${day(first.scanned_at) === day(s.scanned_at) ? day(s.scanned_at) : `${day(first.scanned_at)} ~ ${day(s.scanned_at)}`})` : '없음'],
+  ].filter(([, v]) => v).flatMap(([k, v]) => [el('dt', '', k), el('dd', 'num', v)]));
+}
+async function sendPhoto(body) {
+  const uuid = infoFor; $('infoErr').textContent = ''; $('photoBusy').textContent = body ? '사진 저장 중' : '';
+  $('photoAdd').disabled = $('photoDel').disabled = true;
+  try {
+    await api('/api/photo?uuid=' + encodeURIComponent(uuid), { method: 'POST', body });
+    await refresh();
+  } catch (e) { if (infoFor === uuid) $('infoErr').textContent = e.message; }
+  $('photoBusy').textContent = ''; $('photoAdd').disabled = $('photoDel').disabled = false;
+  if (infoDrive()) paintInfo(infoDrive());
+}
+$('photoAdd').onclick = () => $('photoFile').click();
+$('photoDel').onclick = () => sendPhoto(null);
+$('photoFile').onchange = () => {
+  const f = $('photoFile').files[0]; $('photoFile').value = '';
+  if (!f) return;
+  if (f.size > 60e6) $('infoErr').textContent = '60MB보다 작은 사진을 골라 주세요.'; else sendPhoto(f);
+};
+// 메모는 닫을 때 저장한다. 저장하지 못하면 쓴 글이 사라지지 않게 창을 그대로 둔다.
+async function closeInfo() {
+  const text = $('infoNote').value;
+  try {
+    if (text.trim() !== (infoDrive()?.note ?? '')) {
+      await api('/api/note', { method: 'POST', body: JSON.stringify({ uuid: infoFor, text }) });
+      await refresh();
+    }
+    $('info').close();
+  } catch (e) { $('infoErr').textContent = e.message; }
+}
+$('infoClose').onclick = closeInfo;
+$('info').oncancel = e => { if (e.target === $('info')) { e.preventDefault(); closeInfo(); } };
+
+// ── 메모 ──
+function markMemo(b) {
+  b.querySelector('.memo-ic')?.remove();
+  b.title = (b.full || b.item.name) + (isVoid(b.item) ? '\n비어 있는 폴더' : '') + (b.item.diff ? `\n${DIFF[b.item.diff][1]}` : '') + (b.item.memo ? `\n메모: ${b.item.memo}` : '');
+  if (!b.item.memo) return;
+  const i = icon('memo'); i.classList.add('memo-ic'); i.setAttribute('role', 'img'); i.setAttribute('aria-label', '메모 있음'); i.removeAttribute('aria-hidden');
+  b.querySelector('.nm').after(i);
+}
+let memoFor = null;
+function openMemo(scan, x, left, top) {
+  memoFor = { scan, x };
+  $('memoName').textContent = x.name; $('memoText').value = x.memo; $('memoErr').textContent = '';
+  const d = $('memo'); d.showModal();
+  d.style.left = Math.max(8, Math.min(left, innerWidth - d.offsetWidth - 8)) + 'px';
+  d.style.top = Math.max(8, Math.min(top, innerHeight - d.offsetHeight - 8)) + 'px';
+  $('memoText').focus();
+}
+$('memoForm').onsubmit = async e => {
+  e.preventDefault();
+  const { scan, x } = memoFor;
+  try {
+    const r = await api('/api/memo', { method: 'POST', body: JSON.stringify({ scan, node: x.id, text: $('memoText').value }) });
+    const drive = findScan(scan).d;
+    for (const p of panes) if (findScan(p.scan)?.d === drive) p.applyMemo(x.path, r.memo);
+    for (const b of $('big').querySelectorAll('.row')) if (b.item?.uuid === drive.uuid && b.item.path === x.path) { b.item.memo = r.memo; markMemo(b); }
+    $('memo').close();
+  } catch (err) { $('memoErr').textContent = err.message; }
+};
+$('memoCancel').onclick = () => $('memo').close();
+// 바깥을 누르면 닫는다. 쓰던 글이 있으면 잃지 않도록 그대로 둔다.
+$('memo').onmousedown = e => {
+  const r = $('memo').getBoundingClientRect(), out = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+  if (out && $('memoText').value === memoFor.x.memo) $('memo').close();
+};
+$('memoText').onkeydown = e => { if (e.key === 'Enter' && e.metaKey) $('memoForm').requestSubmit(); };
+// 브라우저의 우클릭 메뉴는 글을 쓰는 칸에서만 뜬다.
+addEventListener('contextmenu', e => { if (e.target.tagName !== 'TEXTAREA') e.preventDefault(); });
+
+// ── 전체 화면 ──
+function setMode(m) {
+  if (m === '1' && active === 1) swap();
+  mode = m; view = 'tree'; paint(); syncCompare();
+}
+function paint() {
+  $('modes').replaceChildren(...[['1', '1개'], ['h', '좌우'], ['v', '상하']].map(([k, t]) => {
+    const on = view === 'tree' && mode === k, b = btn(on ? 'on' : '', () => setMode(k), t); b.setAttribute('aria-pressed', on); return b;
+  }));
+  const split = view === 'tree' && mode !== '1', same = split && sameDrive(), cmp = $('cmpBtn');
+  $('swapBtn').hidden = !split; cmp.hidden = !same;
+  cmp.disabled = same && panes[0].scan === panes[1].scan;
+  cmp.title = cmp.disabled ? '두 칸에 서로 다른 날짜를 열면 비교할 수 있어요' : '두 날짜에서 다른 폴더와 파일을 표시해요';
+  cmp.className = same && versus(panes[0]) ? 'box on' : 'box'; cmp.setAttribute('aria-pressed', !!(same && versus(panes[0])));
+  $('bigBtn').textContent = view === 'big' ? '파일트리로 돌아가기' : '큰 파일 찾기';
+  $('dupBtn').textContent = view === 'dups' ? '파일트리로 돌아가기' : `중복 후보 ${num(state.dups)}`;
+  $('main').hidden = view !== 'tree'; $('dups').hidden = view !== 'dups'; $('big').hidden = view !== 'big';
+  const main = $('main'), shown = mode === '1' ? [panes[0]] : panes;
+  main.className = mode;
+  if (main.children.length !== shown.length || shown.some((p, i) => main.children[i] !== p.el)) {
+    // 자리를 옮기면 스크롤이 처음으로 돌아가므로 기억했다가 되돌린다.
+    const at = shown.flatMap(p => [p.cols, ...p.cols.children]).map(e => [e, e.scrollLeft, e.scrollTop]);
+    main.replaceChildren(...shown.map(p => p.el));
+    for (const [e, x, y] of at) { e.scrollLeft = x; e.scrollTop = y; }
+  }
+  shown.forEach(p => p.paintHead());
+  paintSide(shown); paintJob();
+}
+let sideKey = '', folded = [];  // 내역을 접어 둔 외장하드
+try { const f = JSON.parse(localStorage.getItem('folded')); if (Array.isArray(f)) folded = f; } catch (e) { /* 저장된 값이 없으면 모두 펼친다 */ }
+function toggleFold(uuid) {
+  folded = folded.includes(uuid) ? folded.filter(u => u !== uuid) : [...folded, uuid];
+  try { localStorage.setItem('folded', JSON.stringify(folded)); } catch (e) { /* 저장하지 못해도 이번에는 접힌다 */ }
+  paint(); [...$('side').querySelectorAll('.fold')].find(b => b.dataset.uuid === uuid)?.focus();
+}
+function paintSide(shown) {
+  // 내용이 그대로면 다시 그리지 않는다. 다시 그리면 키보드 초점이 사라진다.
+  const key = JSON.stringify([state.drives, state.job.running, view, folded, shown.map(p => p.scan)]);
+  if (key === sideKey) return; sideKey = key;
+  $('side').replaceChildren(...state.drives.map(d => {
+    const h = el('h2', '', el('span', 'nm', d.name)); h.title = d.name;
+    if (d.connected) { const l = el('span', 'live'); l.setAttribute('role', 'img'); l.setAttribute('aria-label', '연결됨'); l.title = '연결됨'; h.prepend(l); }
+    const s = latestOf(d), i = btn('i', () => openInfo(d), icon('info'));
+    i.title = '외장하드 정보'; i.setAttribute('aria-label', `${d.name} 정보`);
+    const top = el('div', 'row', h, i), open = !folded.includes(d.uuid);
+    const pic = btn('thumb', () => openInfo(d), d.photo ? driveImg(d) : icon('camera'));
+    pic.title = d.photo ? '사진 크게 보기' : '사진 넣기'; pic.setAttribute('aria-label', `${d.name} ${pic.title}`);
+    const fold = d.scans.length ? btn('fold mut', () => toggleFold(d.uuid), icon('next'), `내역 ${num(d.scans.length)}개`) : el('div', 'mut', '내역 없음');
+    if (d.scans.length) { fold.dataset.uuid = d.uuid; fold.setAttribute('aria-expanded', open); fold.title = open ? '내역 접기' : '내역 펼치기'; }
+    const box = el('div', 'drive', el('div', 'top', pic, el('div', 'about', top, el('div', 'row', fold, s && el('span', 'cap mut num', `${size(s.total - s.used)} 남음`)), s && usageBar(s))));
+    if (d.connected) {
+      const b = btn('box rec', () => startScan(d.uuid), '기록');
+      b.title = '지금 상태를 새로 기록해요'; b.setAttribute('aria-label', `${d.name} 지금 상태 기록하기`); b.hidden = state.job.running; top.append(b);
+    }
+    if (open) for (const s of d.scans) {
+      const at = view !== 'tree' ? [] : shown.filter(p => p.scan === s.id);
+      const b = btn('row date num' + (at.length ? ' on' : ''), () => openScan(s.id), el('span', 'nm', `${day(s.scanned_at)} ${clock(s.scanned_at)}`));
+      b.title = `${size(s.used)} / ${size(s.total)} 사용 · 파일 ${num(s.files)}개`;
+      if (mode !== '1') at.forEach(p => b.append(el('span', 'no', String(p.i + 1))));
+      const x = btn('del', () => askDelete(d, s), icon('close'));
+      x.title = '기록 지우기'; x.setAttribute('aria-label', `${b.textContent} 기록 지우기`); x.hidden = state.job.running;
+      box.append(el('div', 'row', b, x));
+    }
+    return box;
+  }));
+  if (!state.drives.length) $('side').append(el('p', 'mut', '외장하드를 연결하면 여기에 나타나요.'));
+}
+function paintJob() {
+  const j = state.job, box = $('job');
+  if (j.running) box.replaceChildren(el('span', 'nm num', `${j.name} 기록 중 · 파일 ${num(j.files)}개`), btn('box', () => act('/api/cancel'), '멈추기'));
+  else box.replaceChildren(notice ? el('span', 'nm bad', notice) : '');
+  if (notice) box.title = notice; else box.removeAttribute('title');
+}
+function openScan(id, ids) {
+  view = 'tree';
+  const p = panes[mode === '1' ? 0 : active];
+  p.open(id, ids);
+}
+async function act(path) {
+  notice = '';
+  try { await api(path, { method: 'POST' }); } catch (e) { notice = e.message; }
+  await refresh();
+}
+const startScan = uuid => act('/api/scan?uuid=' + encodeURIComponent(uuid));
+
+// 중복 표시는 기록이 바뀌면 새로 계산되므로 열린 칸과 목록을 같은 위치에서 다시 연다.
+function reopen() {
+  for (const p of panes) if (p.scan) p.open(p.scan, p.where());
+  loadView();
+}
+const loadView = () => { if (view === 'dups') loadDups(); if (view === 'big') loadBig(); };
+
+let timer;
+async function refresh() {
+  clearTimeout(timer);
+  const was = state.job.running;
+  try {
+    state = await api('/api/state');
+    if (notice === lost) notice = '';
+    if (was && !state.job.running) {
+      notice = state.job.error || '';
+      if (state.job.scan_id) {
+        const free = panes.find(p => !p.scan && (mode !== '1' || p.i === 0));
+        reopen();
+        if (free) free.open(state.job.scan_id);
+      }
+    }
+  } catch (e) { notice = lost = e.message; state.job = { running: false }; }
+  paint();
+  timer = setTimeout(refresh, state.job.running ? 700 : 4000);
+}
+let lost = null;
+
+// ── 중복 후보 ──
+let level = '', dupTurn = 0;
+async function loadDups() {
+  const turn = ++dupTurn, box = $('dups'), list = el('div');
+  const sel = el('select', 'box', ...[['', '전체'], ['likely', '유력만'], ['maybe', '가능만']].map(([v, t]) => { const o = el('option', '', t); o.value = v; return o; }));
+  sel.value = level; sel.setAttribute('aria-label', '보여 줄 후보'); sel.onchange = () => { level = sel.value; loadDups(); };
+  box.replaceChildren(el('div', 'row', sel, el('span', 'mut', '외장하드마다 가장 최근 기록끼리 비교해요. 내용까지 확인한 결과는 아니니, 지우기 전에는 파일을 직접 열어 보세요.')), list);
+  let offset = 0;
+  const load = async () => {
+    try {
+      const r = await api(`/api/dups?level=${level}&offset=${offset}`);
+      if (turn !== dupTurn) return;
+      offset += r.groups.length; list.append(...r.groups.map(group));
+      if (!offset) list.append(el('p', 'empty', '중복 후보가 없어요.'));
+      if (r.more) { const m = btn('box', () => { m.remove(); load(); }, '더 보기'); m.style.marginTop = '14px'; list.append(m); }
+    } catch (e) { if (turn === dupTurn) list.append(el('p', 'empty', e.message)); }
+  };
+  await load();
+}
+function group(g) {
+  const tag = el('span', 'tag' + (g.likely ? ' hi' : ''), g.likely ? '유력' : '가능');
+  const why = ['이름', `용량 ${size(g.size)}`, g.is_dir && `파일 ${num(g.files)}개`].filter(Boolean).join(', ');
+  const box = el('article', 'grp', el('h3', '', icon(g.is_dir ? 'folder' : 'file'), el('span', '', g.name), tag),
+    el('div', 'mut', g.likely ? `${why}, 날짜 일치` : `${why} 일치, 날짜 다름`));
+  g.at.forEach((p, i) => {
+    const c = el('input'); c.type = 'checkbox'; c.checked = i < 2; c.hidden = g.at.length < 3;
+    c.onchange = () => { const on = [...box.querySelectorAll('input:checked')]; if (on.length > 2) on.find(o => o !== c).checked = false; };
+    box.append(el('div', 'place', el('label', '', c, el('span', '', `${p.drive} / ${p.path.map(x => x.name).join(' / ')}`)),
+      el('span', 'mut num', day(p.mtime) + (g.likely && !p.likely ? ' (날짜 다름)' : ''))));
+  });
+  if (g.places > g.at.length) box.append(el('div', 'mut', `외 ${num(g.places - g.at.length)}곳`));
+  box.append(btn('box', () => {
+    const pick = [...box.querySelectorAll('input')].flatMap((c, i) => c.checked ? [g.at[i]] : []);
+    if (!pick.length) return;
+    if (mode === '1') mode = 'h';
+    view = 'tree'; active = 0;
+    pick.forEach((p, i) => panes[i].open(p.scan_id, p.path.map(x => x.id)));
+    paint();
+  }, '2분할로 비교'));
+  return box;
+}
+const toggle = v => () => { view = view === v ? 'tree' : v; paint(); loadView(); };
+$('dupBtn').onclick = toggle('dups');
+$('bigBtn').onclick = toggle('big');
+$('swapBtn').onclick = () => { swap(); paint(); };
+$('cmpBtn').onclick = () => { comparing = !comparing; paint(); syncCompare(); };
+
+// ── 큰 파일 찾기 ──
+const limits = { dir: 10, file: 2 };  // GB
+try { for (const [k, v] of Object.entries(JSON.parse(localStorage.getItem('limits')) || {})) if (k in limits && v >= 0) limits[k] = v; } catch (e) { /* 저장된 값이 없으면 기본값을 쓴다 */ }
+let bigDrive = '';
+function loadBig() {
+  const drives = state.drives.filter(d => d.scans.length);
+  if (!drives.some(d => d.uuid === bigDrive)) bigDrive = '';
+  const sel = el('select', 'box', ...[{ uuid: '', name: '모든 외장하드' }, ...drives].map(d => { const o = el('option', '', d.name); o.value = d.uuid; return o; }));
+  sel.value = bigDrive; sel.setAttribute('aria-label', '찾을 외장하드'); sel.onchange = () => { bigDrive = sel.value; loadBig(); };
+  $('big').replaceChildren(el('div', 'row', sel, el('span', 'mut', '외장하드마다 가장 최근 기록에서 찾아요.')),
+    el('div', 'bigs', bigColumn('dir', '폴더'), bigColumn('file', '파일')));
+}
+function bigColumn(kind, label) {
+  const input = el('input'), count = el('span', 'mut num'), list = el('div');
+  Object.assign(input, { type: 'number', min: 0, step: 'any', value: limits[kind] }); input.setAttribute('aria-label', `${label} 최소 크기 (GB)`);
+  let turn = 0;
+  const load = async offset => {
+    const mine = offset ? turn : ++turn;
+    try {
+      const r = await api(`/api/big?dir=${kind === 'dir' ? 1 : 0}&min=${Math.round(limits[kind] * 1e9)}&drive=${encodeURIComponent(bigDrive)}&offset=${offset}`);
+      if (mine !== turn) return;
+      if (!offset) list.replaceChildren();
+      count.textContent = `${num(r.count)}개`;
+      list.append(...r.items.map(bigRow));
+      if (!r.count) list.append(el('p', 'mut', `${limits[kind]}GB 이상인 ${label}가 없어요.`.replace('파일가', '파일이')));
+      const next = offset + r.items.length;
+      if (r.items.length && next < r.count) { const m = btn('box', () => { m.remove(); load(next); }, '더 보기'); list.append(m); }
+    } catch (e) { if (mine === turn) list.replaceChildren(el('p', 'mut', e.message)); }
+  };
+  input.onchange = () => {
+    if (input.value === '' || !input.validity.valid) { input.value = limits[kind]; return; }
+    limits[kind] = +input.value;
+    try { localStorage.setItem('limits', JSON.stringify(limits)); } catch (e) { /* 저장하지 못해도 이번에는 쓸 수 있다 */ }
+    load(0);
+  };
+  load(0);
+  return el('section', '', el('h2', '', label, input, 'GB 이상', count), list);
+}
+function bigRow(x) {
+  x.path = x.at.map(p => p.name).join('/');
+  const where = [x.drive, ...x.at.slice(0, -1).map(p => p.name)].join(' / ');
+  const b = btn('row', () => openScan(x.scan_id, x.at.map(p => p.id)), icon(x.is_dir ? 'folder' : 'file'),
+    el('span', 'nm', el('span', '', x.name), el('span', 'mut', where)), el('span', 'num', size(x.size)));
+  b.item = x; b.full = `${where} / ${x.name}`; b.oncontextmenu = e => openMenu(x.scan_id, x, e);
+  markMemo(b); return b;
+}
+
+(async () => {
+  await refresh();
+  state.drives.filter(d => d.scans.length).slice(0, 2).forEach((d, i) => panes[i].open(latestOf(d).id));
+})();
+</script>
+</body>
+</html>

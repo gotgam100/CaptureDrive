@@ -1,0 +1,23 @@
+// 외장하드 아이콘. 특정 회사 제품이나 로고가 아닌 모양을 직접 그렸다.
+const COLOR={graphite:['#4a4e55','#f2664a'],navy:['#2c3350','#ef4b3c'],blue:['#1f5f86','#d9e021'],sky:['#a9cbdc','#f0922b'],silver:['#c3c7cc','#6b7078'],black:['#25272b','#8a8f98'],red:['#c23a34','#f3d9d2'],orange:['#e8772e','#fff0df'],green:['#3f8f6b','#e8f0c8']};
+const SHAPE={loop:L('고리 달린 SSD','SSD with loop'),slim:L('휴대용 하드','Portable drive'),rugged:L('충격 방지형','Rugged'),tile:L('네모 SSD','Square SSD'),desk:L('탁상용 하드','Desktop drive'),stick:L('막대형 SSD','Stick SSD'),usb:L('USB 메모리','USB stick'),sd:L('메모리 카드','Memory card')};
+const mix=(c,x,p)=>'#'+[1,3,5].map(k=>Math.round(parseInt(c.slice(k,k+2),16)*(1-p/100)+x*p/100).toString(16).padStart(2,'0')).join('');
+function icon(shape,color){
+ const[c,a]=COLOR[color],i=`g-${shape}-${color}-`,m=(x,p)=>mix(c,x=='#fff'?255:0,p);
+ const L=m('#fff',26),D=m('#000',30),DD=m('#000',52),E=m('#fff',48);
+ const lg=(n,s,x='x2="1" y2="1"')=>`<linearGradient id="${i+n}" x1="0" y1="0" ${x}>${s.map(([o,k])=>`<stop offset="${o}" style="stop-color:${k}"/>`).join('')}</linearGradient>`;
+ const defs=lg('a',[[0,L],[.45,c],[1,D]])+lg('b',[[0,D],[.5,c],[1,DD]],'x2="1" y2="0"')+lg('m',[[0,'#eceef0'],[.5,'#b9bdc3'],[1,'#8b9098']])+`<pattern id="${i}p" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="1.500" cy="1.500" r=".7" fill="#000" opacity=".28"/><circle cx="4" cy="4" r=".7" fill="#000" opacity=".28"/></pattern>`;
+ const A=`url(#${i}a)`,B=`url(#${i}b)`,M=`url(#${i}m)`,P=`url(#${i}p)`;
+ const box=(x,y,w,h,r)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"`;
+ const body=(x,y,w,h,r)=>`${box(x,y+3,w,h,r)} style="fill:${DD}"/>${box(x,y,w,h,r)} fill="${A}"/>${box(x+.6,y+.6,w-1.2,h-1.2,r-.6)} fill="none" style="stroke:${E}" stroke-width=".8" opacity=".55"/>`;
+ const g={
+  loop:()=>{const p='M44 12H76Q90 12 90 26V92Q90 108 74 108H50Q30 108 30 90V26Q30 12 44 12Z',h='M41 70H46Q48 70 49.500 72L56 81Q57 82.500 57 84.500V93Q57 97 53 97H50Q41 97 41 88Z';return`<path d="${p}" transform="translate(0 3)" style="fill:${DD}"/><path fill-rule="evenodd" d="${p}${h}" fill="${A}"/><path d="M46 20H74Q82 20 82 28V92Q82 99 75 99H66V80L52 62H38V28Q38 20 46 20Z" fill="${P}"/><path d="${p}" fill="none" style="stroke:${E}" stroke-width=".9" opacity=".5"/><path d="${h}" fill="none" stroke="${a}" stroke-width="5.500" stroke-linejoin="round"/>`},
+  slim:()=>body(24,12,72,96,7)+`<path d="M24 19Q24 12 31 12H70L24 84Z" fill="#fff" opacity=".1"/>${box(34,90,16,2,1)} fill="#fff" opacity=".55"/><circle cx="86" cy="98" r="1.800" fill="#fff" opacity=".85"/>`,
+  rugged:()=>body(20,10,80,100,17)+`${box(31,21,58,78,7)} fill="${M}"/>${box(31.500,21.500,57,77,6.500)} fill="none" stroke="#000" opacity=".28"/>${[42,60,78].map(y=>`${box(21.500,y-4,5,9,2)} style="fill:${D}"/>${box(93.500,y-4,5,9,2)} style="fill:${D}"/>`).join('')}${box(52,87,16,2.500,1.200)} fill="#000" opacity=".35"/>`,
+  tile:()=>body(22,22,76,76,15)+`<circle cx="60" cy="60" r="21" fill="none" stroke="#fff" opacity=".2" stroke-width="1.500"/><circle cx="60" cy="60" r="13" fill="#000" opacity=".13"/><circle cx="86" cy="86" r="1.800" fill="#fff" opacity=".85"/>`,
+  desk:()=>`<path d="M72 14L96 23V103L72 111Z" style="fill:${DD}"/>${[0,1,2,3,4,5,6].map(n=>`<path d="M78 ${34+n*9}L90 ${36+n*8.500}" stroke="#000" opacity=".4" stroke-width="2.500" stroke-linecap="round"/>`).join('')}<path d="M72 14L96 23" style="stroke:${E}" opacity=".6"/>${box(26,14,48,97,5)} fill="${A}"/>${box(26.600,14.600,46.800,95.800,4.500)} fill="none" style="stroke:${E}" opacity=".5" stroke-width=".9"/>${box(47,96,6,6,3)} fill="#fff" opacity=".8"/>${box(34,22,32,62,3)} fill="#000" opacity=".1"/>`,
+  stick:()=>body(39,8,42,104,9)+[0,1,2,3,4].map(n=>`${box(47+n*6,20,2,66,1)} fill="#000" opacity=".24"/>${box(48.500+n*6,20,.7,66,.3)} fill="#fff" opacity=".25"/>`).join('')+`${box(53,102,14,4,2)} fill="#000" opacity=".45"/><circle cx="60" cy="95" r="1.600" fill="#fff" opacity=".85"/>`,
+  usb:()=>`${box(46,8,28,30,2.500)} fill="${M}"/>${box(52,16,6,6,1)} fill="#4b4f55"/>${box(62,16,6,6,1)} fill="#4b4f55"/>`+body(38,34,44,76,8)+`<circle cx="60" cy="97" r="5" style="fill:${DD}"/>${box(48,46,24,30,3)} fill="#000" opacity=".12"/>`,
+  sd:()=>`<path d="M32 13H76L92 29V105Q92 111 86 111H32Q26 111 26 105V19Q26 13 32 13Z" style="fill:${DD}"/><path d="M32 10H76L92 26V102Q92 108 86 108H32Q26 108 26 102V16Q26 10 32 10Z" fill="${A}"/>${[0,1,2,3,4].map(n=>`${box(33+n*8.500,16,5,16,1)} fill="#d9b765"/>`).join('')}${box(34,44,50,52,4)} fill="#f4f2ec" opacity=".92"/>${box(41,54,26,3,1.500)} fill="#9a9890"/>${box(41,62,36,2,1)} fill="#c9c6bd"/>${box(41,68,32,2,1)} fill="#c9c6bd"/>`};
+ return`<svg class="ic" aria-hidden="true" viewBox="0 0 120 120"><defs>${defs}</defs>${g[shape]()}</svg>`;
+}

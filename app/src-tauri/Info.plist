@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>ko</string>
+<key>CFBundleLocalizations</key><array><string>ko</string><string>en</string></array>
+<key>NSRemovableVolumesUsageDescription</key><string>외장하드의 파일 목록과 작은 미리보기를 이 맥에 기록합니다. 외장하드는 읽기만 합니다.</string>
+</dict></plist>
