@@ -25,19 +25,6 @@
 
 ## ✨ 주요 기능 (Key Features)
 
-### 🗂️ 파인더처럼 훑어보기
-
-<p align="center">
-  <img src="docs/screenshots/columns.png" width="860" alt="CaptureDrive 칸 보기와 사진 미리보기" />
-</p>
-
-- **세 가지 보기**: 칸, 목록, 미리보기 중에서 골라 봅니다
-- **미리보기**: 사진, 영상, 문서를 고르면 저장해 둔 작은 그림이 바로 나옵니다. 영상은 한 장면, 문서는 첫 쪽입니다
-- **촬영 정보**: 해상도, 찍은 날, 카메라, 렌즈, 코덱까지 함께 확인
-- **한 번에 찾기**: 기록해 둔 모든 외장하드에서 파일을 찾습니다
-
----
-
 ### 💽 외장하드 정보를 한눈에
 
 <p align="center">
@@ -48,6 +35,19 @@
 - **제품 정보**: 모델, 종류, 켜져 있던 시간, 기록한 날짜를 보여 줍니다. 제품에 따라 알 수 없는 값도 있습니다
 - **대표 이미지**: 외장하드 모양 아이콘을 고르거나 직접 찍은 사진을 넣습니다
 - **차례로 기록하기**: 여러 개를 연결해 두면 하나씩 이어서 기록합니다
+
+---
+
+### 🗂️ 파인더처럼 훑어보기
+
+<p align="center">
+  <img src="docs/screenshots/columns.png" width="860" alt="CaptureDrive 칸 보기와 사진 미리보기" />
+</p>
+
+- **세 가지 보기**: 칸, 목록, 미리보기 중에서 골라 봅니다
+- **미리보기**: 사진, 영상, 문서를 고르면 저장해 둔 작은 그림이 바로 나옵니다. 영상은 한 장면, 문서는 첫 쪽입니다
+- **촬영 정보**: 해상도, 찍은 날, 카메라, 렌즈, 코덱까지 함께 확인
+- **한 번에 찾기**: 기록해 둔 모든 외장하드에서 파일을 찾습니다
 
 ---
 
@@ -132,8 +132,8 @@ The more external drives you have, the harder it gets to know where a file is. Y
 
 The app only reads your drives, and every record is saved only on your computer.
 
-- Browse in columns, list or grid, with previews for photos, videos and documents
 - See capacity, free space, model, power-on time and scan dates for each drive
+- Browse in columns, list or grid, with previews for photos, videos and documents
 - Search all scanned drives at once
 - Find duplicates, large files and files that exist in only one place
 - Compare two dates or two drives
