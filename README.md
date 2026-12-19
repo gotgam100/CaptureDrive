@@ -19,7 +19,7 @@
 >
 > 외장하드가 늘어날수록 찾는 파일이 어디에 있는지 알기 어려워집니다. 결국 하나씩 꺼내 연결해 보게 되죠. CaptureDrive는 외장하드를 한 번 기록해 두고, 다음부터는 연결없이도 파일 목록과 미리보기를 파인더처럼 훑어볼 수 있는 맥용 프로그램입니다. 말 그대로 외장하드 속 정보들을 캡쳐해 두는거죠.
 >
-> 외장하드는 **읽기만 하고 아무것도 쓰지 않습니다.** 기록은 이 맥에만 저장하고 어디에도 보내지 않습니다.
+> 앱은 외장하드를 읽기만 하고, 모든 기록은 내컴퓨터에만 저장됩니다.
 
 ---
 
@@ -130,7 +130,7 @@ CaptureDrive는 **[MIT 라이선스](LICENSE)**로 배포됩니다. 아래 오�
 
 The more external drives you have, the harder it gets to know where a file is. You end up pulling them out and connecting them one by one. CaptureDrive is a Mac app that scans a drive once, then lets you browse its file list and previews like Finder without connecting it. It literally captures what is inside your drives.
 
-Drives are only read, never written to, and everything stays on your Mac.
+The app only reads your drives, and every record is saved only on your computer.
 
 - Browse in columns, list or grid, with previews for photos, videos and documents
 - See capacity, free space, model, power-on time and scan dates for each drive
