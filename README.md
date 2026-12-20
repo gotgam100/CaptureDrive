@@ -37,7 +37,7 @@
 - **차례로 기록하기**: 여러 개를 연결해 두면 하나씩 이어서 기록합니다
 
 <p align="center">
-  <img src="docs/screenshots/drive-picture.png" width="640" alt="CaptureDrive 대표 이미지 고르기" />
+  <img src="docs/screenshots/choose-picture.png" width="860" alt="CaptureDrive 대표 이미지 고르기" />
 </p>
 
 ---
