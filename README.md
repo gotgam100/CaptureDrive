@@ -26,7 +26,7 @@
 ## ✨ 주요 기능 (Key Features)
 
 <p align="center">
-  <img src="docs/screenshots/tour.png" width="860" alt="CaptureDrive를 둘러보는 움직이는 화면" />
+  <img src="docs/screenshots/tour.gif" width="860" alt="CaptureDrive를 둘러보는 움직이는 화면" />
 </p>
 
 ### 💽 외장하드 정보를 한눈에
