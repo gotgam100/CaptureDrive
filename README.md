@@ -28,7 +28,7 @@
 ### 💽 외장하드 정보를 한눈에
 
 <p align="center">
-  <img src="docs/screenshots/drives.png" width="860" alt="CaptureDrive 모든 드라이브 카드" />
+  <img src="docs/screenshots/all-drives.png" width="860" alt="CaptureDrive 모든 드라이브 카드" />
 </p>
 
 - **남은 용량**: 넉넉하면 초록, 부족하면 빨강으로 표시합니다
@@ -37,7 +37,7 @@
 - **차례로 기록하기**: 여러 개를 연결해 두면 하나씩 이어서 기록합니다
 
 <p align="center">
-  <img src="docs/screenshots/cover.png" width="640" alt="CaptureDrive 대표 이미지 고르기" />
+  <img src="docs/screenshots/drive-picture.png" width="640" alt="CaptureDrive 대표 이미지 고르기" />
 </p>
 
 ---
@@ -45,7 +45,7 @@
 ### 🗂️ 파인더처럼 훑어보기
 
 <p align="center">
-  <img src="docs/screenshots/columns.png" width="860" alt="CaptureDrive 칸 보기와 사진 미리보기" />
+  <img src="docs/screenshots/browse-files.png" width="860" alt="CaptureDrive 칸 보기와 사진 미리보기" />
 </p>
 
 - **세 가지 보기**: 칸, 목록, 미리보기 중에서 골라 봅니다
@@ -58,7 +58,7 @@
 ### 🔍 정리할 파일 찾기
 
 <p align="center">
-  <img src="docs/screenshots/duplicates.png" width="860" alt="CaptureDrive 중복 파일 목록" />
+  <img src="docs/screenshots/find-duplicates.png" width="860" alt="CaptureDrive 중복 파일 목록" />
 </p>
 
 - **중복 파일**: 한 드라이브 안이나 드라이브 사이에서 겹치는 파일을 찾고, 파일 이름 옆에도 표시합니다
