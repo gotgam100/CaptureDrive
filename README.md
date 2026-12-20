@@ -1,7 +1,7 @@
 <div align="center">
   <img src="docs/app-icon.png" width="96" height="96" alt="CaptureDrive" />
   <h1>CaptureDrive</h1>
-  <p><b>연결하지 않고 훑어보는 내 외장하드들</b></p>
+  <p><b>모든 외장하드를 연결 없이 한번에 확인하세요</b></p>
 
   <p>
     <a href="https://github.com/gotgam100/CaptureDrive/releases/latest"><img src="docs/download-badge.svg" height="28" alt="최신 버전 다운로드 (.DMG)"></a>
@@ -126,7 +126,7 @@ CaptureDrive는 **[MIT 라이선스](LICENSE)**로 배포됩니다. 아래 오�
 <details>
 <summary><b>English</b></summary>
 
-**Browse all your external drives without connecting them**
+**See all your external drives at once, without connecting them**
 
 The more external drives you have, the harder it gets to know where a file is. You end up pulling them out and connecting them one by one. CaptureDrive is a Mac app that scans a drive once, then lets you browse its file list and previews like Finder without connecting it. It literally captures what is inside your drives.
 
