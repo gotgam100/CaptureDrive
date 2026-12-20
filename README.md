@@ -127,6 +127,17 @@ CaptureDrive는 **[MIT 라이선스](LICENSE)**로 배포됩니다. 아래 오�
 
 ---
 
+## 🧩 개발자의 다른 앱
+
+<table>
+  <tr>
+    <td><a href="https://github.com/gotgam100/DropKick"><img src="docs/dropkick-icon.png" width="72" height="72" alt="DropKick" /></a></td>
+    <td><b><a href="https://github.com/gotgam100/DropKick">DropKick (드롭킥)</a></b><br>본격! 한글 시나리오 작성 프로그램<br><sub>macOS 13+ · 무료 · 오픈소스</sub></td>
+  </tr>
+</table>
+
+---
+
 <details>
 <summary><b>English</b></summary>
 
