@@ -126,11 +126,11 @@ fn system_lang() {
 #[cfg(not(target_os = "macos"))]
 fn system_lang() {}
 
-/// 앱스토어에서 개발자의 앱을 찾은 화면을 연다.
+/// 깃허브의 개발자의 다른 앱(DropKick) 페이지를 연다.
 #[tauri::command]
 pub fn more_apps() -> Result<(), String> {
-    let ok = std::process::Command::new("/usr/bin/open").arg("macappstore://search.itunes.apple.com/WebObjects/MZSearch.woa/wa/search?q=Seunghwa%20BAEK").status();
-    if ok.is_ok_and(|s| s.success()) { Ok(()) } else { Err(tl!("앱스토어를 열지 못했어요.", "Couldn’t open the App Store.")) }
+    let ok = std::process::Command::new("/usr/bin/open").arg("https://github.com/gotgam100/DropKick").status();
+    if ok.is_ok_and(|s| s.success()) { Ok(()) } else { Err(tl!("브라우저를 열지 못했어요.", "Couldn’t open the browser.")) }
 }
 
 /// 맥이 편집 메뉴에 저절로 붙이는 받아쓰기, 이모티콘, 자동 완성 항목을 끈다. 메뉴를 만들기 전에 불러야 한다.

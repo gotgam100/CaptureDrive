@@ -337,6 +337,8 @@ impl Core {
             "compare" => self.compare(int("a")?, int("b")?, int("part")? as usize, a["by"].as_str().unwrap_or("size"), a["down"].as_bool().unwrap_or(true)),
             "cover" => self.set_cover(text("uuid")?, text("cover")?, a["photo"].as_str()),
             "reveal" => self.reveal(int("scan")?, int("node")?),
+            "openDrive" => self.open_drive(text("uuid")?),
+            "eject" => self.eject(text("uuid")?),
             "scan" => self.start(self.volume(text("uuid")?)?, true),
             "capture" => self.start(self.volume(text("uuid")?)?, false),
             "unqueue" => {
@@ -903,6 +905,36 @@ impl Core {
             return Err(tl!("기록하는 중이에요. 끝나거나 멈춘 뒤에 다시 해 주세요.", "A scan is running. Try again after it finishes or stops."));
         }
         Ok(())
+    }
+
+    /// 기록 중이거나 대기열에 있는 드라이브는 추출하지 못하게 막는다.
+    fn eject_guard(&self, uuid: &str) -> Res<()> {
+        let j = self.job.lock().unwrap();
+        if j.running && j.uuid == uuid {
+            return Err(tl!("기록하는 중에는 추출할 수 없어요. 기록이 끝나거나 멈춘 뒤에 추출해 주세요.", "Can’t eject while scanning. Wait until it finishes or stop the scan first."));
+        }
+        if j.queue.iter().any(|q| q.0 == uuid) {
+            return Err(tl!("기록 차례를 기다리는 중에는 추출할 수 없어요. 먼저 대기에서 빼 주세요.", "Can’t eject while queued for scanning. Remove it from the queue first."));
+        }
+        Ok(())
+    }
+
+    fn open_drive(&self, uuid: &str) -> Res<Value> {
+        let vol = self.volume(uuid)?;
+        platform::open_folder(&vol.mount)?;
+        Ok(Value::Null)
+    }
+
+    fn eject(&self, uuid: &str) -> Res<Value> {
+        self.eject_guard(uuid)?;
+        let vol = self.volume(uuid)?;
+        self.eject_guard(uuid)?;
+        platform::eject(&vol.mount)?;
+        self.vols.lock().unwrap().retain(|(m, _), _| m != &vol.mount);
+        if let Some(list) = self.known.lock().unwrap().as_mut() {
+            list.retain(|v| v.uuid != uuid);
+        }
+        Ok(json!({ "name": vol.name }))
     }
 
     /// 다른 드라이브를 기록하는 중이면 줄을 세운다. 한 번에 하나씩만 읽어야 서로 느려지지 않는다.

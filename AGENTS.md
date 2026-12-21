@@ -39,6 +39,8 @@
   - README 화면 정리(예시 외장하드 정리, 둘러보기 GIF 교체 및 용량 최적화, 드롭킥 앱 링크 추가)
   - `app/ui/app.js`: `drawAll()`에서 `shown = null;`로 초기화해 대표 이미지 변경 후 드라이브를 다시 열 때 정보 칸을 새로 그리도록 수정
   - Claude Code ↔ Antigravity 협업 공유 문서(`AGENTS.md`, `CLAUDE.md`) 추가
+  - 좌측 사이드바 및 드라이브 카드 우클릭에 `Finder에서 보기`(`openDrive`) 및 안전 추출(`eject`) 기능 추가 (`platform.rs`, `lib.rs`, `app.js`, `style.css`, `tests.rs` — `diskutil eject` 강제 옵션 미사용, 기록 중/대기 중 보호, 사용 중 안내 및 완료 피드백)
+  - UI/UX 개선: 하단 오류/성공 안내 강조(`#msg[data-tone]`), 기록 중 사이드바 `%` 및 우측 하단 진행 상태 강조(`.pct`, `.run`), 선택되지 않은 기록 우클릭 삭제(상단 드롭다운 유지용 `#submenu` 포함) 및 삭제 팝업 시간/줄바꿈 표시, 최근 기록 대비 사용량 비교로 `기록`(주황) / `최신`(`Same`, 초록) 버튼 구분, `설정 → 정보 → 개발자의 다른 앱` 링크를 GitHub DropKick(`https://github.com/gotgam100/DropKick`)으로 변경
 - **현재 미커밋 변경사항**: 없음
 - **다음 할 일**:
   - [ ] 다음 작업 항목 추가

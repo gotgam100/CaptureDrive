@@ -194,3 +194,25 @@ pub fn reveal(path: &Path) -> Res<()> {
         _ => Err(tl!("파인더를 열지 못했어요.", "Couldn’t open Finder.")),
     }
 }
+
+/// 외장하드 폴더를 파인더에서 연다.
+pub fn open_folder(path: &Path) -> Res<()> {
+    match Command::new("/usr/bin/open").arg(path).status() {
+        Ok(s) if s.success() => Ok(()),
+        _ => Err(tl!("파인더를 열지 못했어요.", "Couldn’t open Finder.")),
+    }
+}
+
+/// 외장하드를 안전하게 추출한다. 강제 옵션은 쓰지 않으며, 다른 앱이 사용 중이면 실패를 돌려준다.
+pub fn eject(mount: &Path) -> Res<()> {
+    let out = Command::new("/usr/sbin/diskutil").arg("eject").arg(mount).output()
+        .map_err(|_| tl!("외장하드를 추출하지 못했어요.", "Couldn’t eject the drive."))?;
+    if out.status.success() {
+        return Ok(());
+    }
+    let msg = format!("{} {}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)).to_lowercase();
+    if msg.contains("in use") || msg.contains("busy") || msg.contains("dissented") || msg.contains("unmount") {
+        return Err(tl!("다른 앱에서 사용 중이라 추출할 수 없어요. 열려 있는 파일이나 창을 닫고 다시 시도해 주세요.", "Couldn’t eject because another app is using this drive. Close any open files or windows and try again."));
+    }
+    Err(tl!("외장하드를 추출하지 못했어요. 잠시 후 다시 시도해 주세요.", "Couldn’t eject the drive. Please try again in a moment."))
+}

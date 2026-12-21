@@ -579,3 +579,18 @@ fn summary_has_tags() {
     assert!(export::summary(&con, &a, true).unwrap().contains("| 보관 | 시험 / 루트.txt |"));
     assert!(!export::summary(&con, &a, false).unwrap().contains("보관"));
 }
+
+#[test]
+fn eject_is_blocked_while_scanning_or_queued() {
+    let (_t, core, _v) = setup();
+    assert!(core.eject_guard("U1").is_ok());
+    {
+        let mut j = core.job.lock().unwrap();
+        j.running = true;
+        j.uuid = "U1".into();
+        j.queue.push(("U2".into(), "대기중".into(), true));
+    }
+    assert!(core.eject_guard("U1").is_err());
+    assert!(core.eject_guard("U2").is_err());
+    assert!(core.eject_guard("U3").is_ok());
+}

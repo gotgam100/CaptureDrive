@@ -15,7 +15,7 @@ const api = T ? (cmd, args = {}) => T.core.invoke('api', { cmd, args }) : async 
 const shot = (scan, id) => (T ? 'preview://localhost/' : '/preview/') + scan + '/' + id;
 
 // ── 글자와 숫자 ──
-const ICON = { back: 'M10 3l-5 5 5 5', fwd: 'M6 3l5 5-5 5', cols: 'M2 3h12v10h-12zM6 3v10M10 3v10', x: 'M4 4l8 8M12 4l-8 8', gear: 'M2.500 4.500h6M12 4.500h1.500M2.500 11.500h1.500M7.500 11.500h6M10.200 2.800a1.700 1.700 0 1 0 0 3.400a1.700 1.700 0 1 0 0-3.400M5.700 9.800a1.700 1.700 0 1 0 0 3.400a1.700 1.700 0 1 0 0-3.400', eye: 'M8 2.800a5.200 5.200 0 1 0 0 10.400a5.200 5.200 0 1 0 0-10.400M8 2.800v10.400', rec: 'M8 2.500a5.500 5.500 0 1 0 0 11a5.500 5.500 0 1 0 0-11M8 6.500a1.500 1.500 0 1 0 0 3a1.500 1.500 0 1 0 0-3', keys: 'M1.800 4h12.400v8h-12.400zM4.500 6.500h.010M7 6.500h.010M9.500 6.500h.010M12 6.500h.010M5 9.500h6', info: 'M8 2.500a5.500 5.500 0 1 0 0 11a5.500 5.500 0 1 0 0-11M8 7.500v3.500M8 5.200h.010', all: 'M2 3h12v4h-12zM2 9h12v4h-12zM11.500 5h.010M11.500 11h.010', list: 'M2.500 4h11M2.500 8h11M2.500 12h11', grid: 'M2.500 2.500h4.500v4.500h-4.500zM9 2.500h4.500v4.500h-4.500zM2.500 9h4.500v4.500h-4.500zM9 9h4.500v4.500h-4.500z', dup: 'M2 2h8.500v8.500h-8.500zM5.500 13.500h8v-8', big: 'M3 13.500v-3M8 13.500v-6.500M13 13.500v-11', one: 'M8 1.800l5.500 2v4.200c0 3.200-2.300 5.300-5.500 6.300c-3.200-1-5.500-3.100-5.500-6.300v-4.200zM8 5v3.500M8 10.800h.010', swap: 'M2.500 5.500h10M10 3l2.500 2.500-2.500 2.500M13.500 10.500h-10M6 8l-2.500 2.500 2.500 2.500', cmp: 'M2 3.500h4.500v9h-4.500zM9.500 3.500h4.500v9h-4.500zM8 1.500v13', out: 'M8 9.500v-7.500M5 4.800l3-3 3 3M3 9v4.500h10v-4.500', down: 'M5 6.500l3 3 3-3', next: 'M6 4l4 4-4 4', find: 'M7 2.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 1 0 0-9zM10.300 10.300l3.200 3.200' };
+const ICON = { back: 'M10 3l-5 5 5 5', fwd: 'M6 3l5 5-5 5', cols: 'M2 3h12v10h-12zM6 3v10M10 3v10', x: 'M4 4l8 8M12 4l-8 8', gear: 'M2.500 4.500h6M12 4.500h1.500M2.500 11.500h1.500M7.500 11.500h6M10.200 2.800a1.700 1.700 0 1 0 0 3.400a1.700 1.700 0 1 0 0-3.400M5.700 9.800a1.700 1.700 0 1 0 0 3.400a1.700 1.700 0 1 0 0-3.400', eye: 'M8 2.800a5.200 5.200 0 1 0 0 10.400a5.200 5.200 0 1 0 0-10.400M8 2.800v10.400', rec: 'M8 2.500a5.500 5.500 0 1 0 0 11a5.500 5.500 0 1 0 0-11M8 6.500a1.500 1.500 0 1 0 0 3a1.500 1.500 0 1 0 0-3', keys: 'M1.800 4h12.400v8h-12.400zM4.500 6.500h.010M7 6.500h.010M9.500 6.500h.010M12 6.500h.010M5 9.500h6', info: 'M8 2.500a5.500 5.500 0 1 0 0 11a5.500 5.500 0 1 0 0-11M8 7.500v3.500M8 5.200h.010', all: 'M2 3h12v4h-12zM2 9h12v4h-12zM11.500 5h.010M11.500 11h.010', list: 'M2.500 4h11M2.500 8h11M2.500 12h11', grid: 'M2.500 2.500h4.500v4.500h-4.500zM9 2.500h4.500v4.500h-4.500zM2.500 9h4.500v4.500h-4.500zM9 9h4.500v4.500h-4.500z', dup: 'M2 2h8.500v8.500h-8.500zM5.500 13.500h8v-8', big: 'M3 13.500v-3M8 13.500v-6.500M13 13.500v-11', one: 'M8 1.800l5.500 2v4.200c0 3.200-2.300 5.300-5.500 6.300c-3.200-1-5.500-3.100-5.500-6.300v-4.200zM8 5v3.500M8 10.800h.010', swap: 'M2.500 5.500h10M10 3l2.500 2.500-2.500 2.500M13.500 10.500h-10M6 8l-2.500 2.500 2.500 2.500', cmp: 'M2 3.500h4.500v9h-4.500zM9.500 3.500h4.500v9h-4.500zM8 1.500v13', out: 'M8 9.500v-7.500M5 4.800l3-3 3 3M3 9v4.500h10v-4.500', down: 'M5 6.500l3 3 3-3', next: 'M6 4l4 4-4 4', find: 'M7 2.500a4.500 4.500 0 1 0 0 9a4.500 4.500 0 1 0 0-9zM10.300 10.300l3.200 3.200', eject: 'M8 3.2L3.2 9.2h9.6L8 3.2zM3.2 12.2h9.6' };
 const PAGE = 'M9 1.500h-5.500v13h9v-9.500zM9 1.500v3.500h3.500';
 const KIND = [[L('폴더', 'Folder'), 'M1.5 4a1 1 0 0 1 1-1h3.300l1.400 1.500h6.300a1 1 0 0 1 1 1v6.500a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1z'], [L('사진', 'Photo'), 'M2 3h12v10h-12zM2 11l3.500-3.500 3 3 2-2 3.500 3.500'], [L('영상', 'Video'), 'M2 3.500h12v9h-12zM6.800 6l3 2-3 2z'], [L('문서', 'Document'), PAGE + 'M5.500 8.500h5M5.500 11h5'], [L('소리', 'Audio'), 'M6 12V3.500l6.500-1.500v8.500M6 12a1.700 1.700 0 1 1-3.400 0a1.700 1.700 0 1 1 3.400 0M12.500 10.500a1.700 1.700 0 1 1-3.400 0a1.700 1.700 0 1 1 3.400 0'], [L('파일', 'File'), PAGE]];
 const svg = (d, c = '') => `<svg viewBox="0 0 16 16" class="${c}" aria-hidden="true"><path d="${d}"/></svg>`;
@@ -61,8 +61,8 @@ const letGo = () => { held = null; if (late) { late = false; draw().catch(fail);
 document.addEventListener('pointerdown', e => { held = e.target; }, true);
 for (const k of ['pointerup', 'pointercancel']) document.addEventListener(k, () => setTimeout(letGo), true);
 window.addEventListener('blur', letGo);
-const fail = e => say(String(e));
-function say(text) { $('msg').hidden = !text; $('msg').firstChild.textContent = text || ''; }
+const fail = e => say(String(e), 'err');
+function say(text, tone = '') { const m = $('msg'); m.hidden = !text; m.dataset.tone = text ? tone : ''; m.firstChild.textContent = text || ''; }
 $('msg').lastChild.onclick = () => say('');
 
 async function load(scan, parent, fresh) {
@@ -579,12 +579,18 @@ const cover = d => usesPhoto(d) ? `<img src="${photoOf(d)}" alt="">` : icon(...i
 const state = d => `<i class="st ${d.connected ? 'c' : ''}"></i>`;
 /** 몇 번째로 차례를 기다리는지. 기다리지 않으면 0 */
 const queued = id => (S.job.queue || []).indexOf(id) + 1;
+const SAME_TOL = 5e6; // 5 MB 미만 차이는 시스템 파일 변동으로 보고 같은 용량으로 친다.
+const sameUsage = d => !!(d.connected && d.now && d.scans[0] && Math.abs(d.now.used - d.scans[0].used) < SAME_TOL);
 function action(d) {
   const j = S.job;
-  if (j.running && j.uuid === d.uuid) return `<small>${j.phase === 'list' ? L('목록', 'List') : j.total ? Math.floor(j.done / j.total * 100) + '%' : ''}</small>`;
+  if (j.running && j.uuid === d.uuid) return `<small class="pct">${j.phase === 'list' ? L('목록', 'List') : j.total ? Math.floor(j.done / j.total * 100) + '%' : ''}</small>`;
   const n = queued(d.uuid);
   if (n) return `<button class="rec wait" data-unq="${esc(d.uuid)}" title="${L('누르면 차례에서 빼요', 'Click to remove from the line')}" aria-label="${L(`${esc(d.name)}, ${n}번째로 기다리는 중. 누르면 차례에서 빼요`, `${esc(d.name)}, number ${n} in line. Click to remove`)}">${L('대기', 'Wait')} ${n}</button>`;
-  return d.connected ? `<button class="rec" data-rec="${esc(d.uuid)}" aria-label="${L(`${esc(d.name)} 기록`, `Scan ${esc(d.name)}`)}">${L('기록', 'Scan')}</button>` : '';
+  if (!d.connected) return '';
+  if (sameUsage(d)) return `<button class="rec same" data-rec="${esc(d.uuid)}" title="${L('최근 기록과 용량이 같아요. 누르면 다시 기록해요', 'Same usage as the latest scan. Click to scan again')}" aria-label="${L(`${esc(d.name)} 다시 기록`, `Scan ${esc(d.name)} again`)}">${L('최신', 'Same')}</button>`;
+  const diff = d.scans[0] && d.now ? d.now.used - d.scans[0].used : 0;
+  const tip = !d.scans[0] ? L('아직 기록하지 않은 드라이브예요', 'Not scanned yet') : diff > 0 ? L(`지난 기록보다 ${size(diff)} 늘었어요`, `${size(diff)} more used since last scan`) : L(`지난 기록보다 ${size(-diff)} 줄었어요`, `${size(-diff)} less used since last scan`);
+  return `<button class="rec" data-rec="${esc(d.uuid)}" title="${tip}" aria-label="${L(`${esc(d.name)} 기록`, `Scan ${esc(d.name)}`)}">${L('기록', 'Scan')}</button>`;
 }
 function drawAll() {
   shown = null; // 여기서 대표 이미지를 바꾸고 드라이브를 열면 정보 칸을 새로 그린다.
@@ -720,9 +726,10 @@ function foot() {
   }
   if (j.running) {
     const w = j.uuid === uuid ? '' : (S.drives.find(x => x.uuid === j.uuid)?.name || '') + ' ';
-    right = j.phase === 'list' ? `<span>${esc(w)}${L(`목록 기록 중 ${num(j.done)}개`, `Scanning list, ${num(j.done)}`)}</span>` : `<span>${esc(w)}${j.phase === 'print' ? L('해시와 촬영 정보 담는 중', 'Saving hashes and shot info') : L('미리보기 담는 중', 'Saving previews')} ${num(j.done)} / ${num(j.total)}</span><div class="sb"><i style="width:${j.total ? j.done / j.total * 100 : 0}%"></i></div>`;
-    if (j.queue?.length) right += `<span>${L('다음', 'Next:')} ${esc(S.drives.find(x => x.uuid === j.queue[0])?.name || '')}${j.queue.length > 1 ? L(` 외 ${j.queue.length - 1}개`, ` and ${j.queue.length - 1} more`) : ''}</span>`;
-    right += `<button class="link" data-act="stop">${L('멈추기', 'Stop')}</button>`;
+    let run = j.phase === 'list' ? `<b>${esc(w)}${L(`목록 기록 중 ${num(j.done)}개`, `Scanning list, ${num(j.done)}`)}</b>` : `<b>${esc(w)}${j.phase === 'print' ? L('해시와 촬영 정보 담는 중', 'Saving hashes and shot info') : L('미리보기 담는 중', 'Saving previews')} ${num(j.done)} / ${num(j.total)}</b><div class="sb"><i style="width:${j.total ? j.done / j.total * 100 : 0}%"></i></div>`;
+    if (j.queue?.length) run += `<em>${L('다음', 'Next:')} ${esc(S.drives.find(x => x.uuid === j.queue[0])?.name || '')}${j.queue.length > 1 ? L(` 외 ${j.queue.length - 1}개`, ` and ${j.queue.length - 1} more`) : ''}</em>`;
+    run += `<button class="stop" data-act="stop">${L('멈추기', 'Stop')}</button>`;
+    right = `<div class="run">${run}</div>`;
   } else if (!find && s && s === d?.scans[0] && (s.pvTotal == null || s.pvDone < s.pvTotal)) {
     right = `<span>${s.pvTotal == null ? L('아직 미리보기가 없는 기록', 'No previews in this scan yet') : L('미리보기 ', 'Previews ') + num(s.pvDone) + ' / ' + num(s.pvTotal)}</span>` + (d.connected ? `<button class="link" data-act="capture">${s.pvTotal == null ? L('미리보기 담기', 'Save previews') : L('이어서 담기', 'Continue')}</button>` : '');
   } else if (!find && s && s === d?.scans[0] && (s.fpTotal == null || s.fpDone < s.fpTotal)) {
@@ -1065,7 +1072,7 @@ $('export').onclick = async e => {
 // ── 설정 ──
 const TABS = [['look', L('화면', 'Display'), 'eye', '#3b82f6'], ['rec', L('기록', 'Scans'), 'rec', '#e8673f'], ['keys', L('단축키', 'Shortcuts'), 'keys', '#8b5cf6'], ['info', L('정보', 'About'), 'info', '#8e8e93']];
 const KEYS = [[L('찾기', 'Find'), '⌘F'], [L('칸, 목록, 미리보기로 보기', 'View as columns, list, grid'), '⌘1  ⌘2  ⌘3'], [L('뒤로, 앞으로', 'Back, forward'), '⌘[  ⌘]'], [L('위 폴더로', 'Enclosing folder'), '⌘↑'], [L('고른 폴더 열기', 'Open selected folder'), 'Enter'], [L('내보내기', 'Export'), '⌘E'], [L('설정', 'Settings'), '⌘,'], [L('찾기나 창 닫기', 'Close search or window'), 'Esc']];
-const STORE = 'macappstore://search.itunes.apple.com/WebObjects/MZSearch.woa/wa/search?q=Seunghwa%20BAEK'; // 앱에서는 main.rs의 more_apps가 연다.
+const STORE = 'https://github.com/gotgam100/DropKick'; // 앱에서는 menu.rs의 more_apps가 연다.
 let prefs = null; // {tab, store, version, bad, news} news는 새 버전을 확인한 결과
 async function openPrefs(tab) {
   if ($('prefs').open) { if (tab) { prefs.tab = tab; drawPrefs(); } return; }
@@ -1235,10 +1242,24 @@ document.addEventListener('contextmenu', e => {
     if (!isSel(x)) choose(x, depth >= 0 ? depth : undefined);
     return tagMenu(x, e.target, spot);
   }
+  const sub = e.target.closest('#menu [data-scan]');
+  if (sub) {
+    e.preventDefault();
+    return submenu(`<button role="menuitem" data-delscan="${esc(sub.dataset.scan)}">${L('이 기록 지우기', 'Delete this scan')}</button>`, spot);
+  }
+  const rc = e.target.closest('.rc[data-open]');
+  if (rc) {
+    e.preventDefault();
+    return menu(rc, `<button role="menuitem" data-delscan="${esc(rc.dataset.open)}">${L('이 기록 지우기', 'Delete this scan')}</button>`, spot);
+  }
   const c = e.target.closest('[data-card],.it'), id = c && (c.dataset.card || c.querySelector('[data-drive]').dataset.drive), d = S.drives.find(x => x.uuid === id);
   if (!d) return;
   e.preventDefault();
-  menu(c.querySelector('[data-drive]'), `<button role="menuitem" data-cover="${esc(id)}">${L('대표 이미지 바꾸기', 'Change picture')}</button>${d.scans[0] ? `<button role="menuitem" data-note="${esc(id)}">${L('메모 쓰기', 'Write a note')}</button>` : ''}`, spot);
+  const busy = S.job.running && S.job.uuid === id, wait = queued(id) > 0, ej = ejecting.has(id);
+  const why = busy ? L('기록 중', 'Scanning') : wait ? L('대기 중', 'Queued') : ej ? L('추출 중', 'Ejecting') : '';
+  const finderBtn = d.connected ? `<button role="menuitem" data-finder="${esc(id)}">${L('Finder에서 보기', 'Show in Finder')}</button><hr>` : '';
+  const ejBtn = d.connected ? `<hr><button role="menuitem" data-eject="${esc(id)}" ${why ? 'disabled' : ''}>${svg(ICON.eject, 'mi')}<span>${L('추출', 'Eject')}</span>${why ? `<em>${why}</em>` : ''}</button>` : '';
+  menu(c.querySelector('[data-drive]'), `${finderBtn}<button role="menuitem" data-cover="${esc(id)}">${L('대표 이미지 바꾸기', 'Change picture')}</button>${d.scans[0] ? `<button role="menuitem" data-note="${esc(id)}">${L('메모 쓰기', 'Write a note')}</button>` : ''}${ejBtn}`, spot);
 });
 function ask(title, text, yes) {
   const d = $('ask');
@@ -1251,6 +1272,7 @@ function ask(title, text, yes) {
 }
 let from = null; // 메뉴를 연 단추
 function menu(button, html, point) {
+  $('submenu').hidden = true;
   const m = $('menu'), r = point || button.getBoundingClientRect();
   if (!m.hidden && !point) return m.hidden = true;
   from = button;
@@ -1259,6 +1281,14 @@ function menu(button, html, point) {
   m.style.top = Math.min(r.bottom + 6, innerHeight - m.offsetHeight - 8) + 'px';
   m.style.left = Math.min(r.left, innerWidth - m.offsetWidth - 8) + 'px';
   (m.querySelector('input') || m.querySelector('button')).focus();
+}
+function submenu(html, point) {
+  const m = $('submenu');
+  m.innerHTML = html;
+  m.hidden = false;
+  m.style.top = Math.min(point.bottom + 6, innerHeight - m.offsetHeight - 8) + 'px';
+  m.style.left = Math.min(point.left, innerWidth - m.offsetWidth - 8) + 'px';
+  m.querySelector('button')?.focus();
 }
 $('body').addEventListener('click', e => {
   if (e.target.id !== 'order') return;
@@ -1279,26 +1309,65 @@ $('menu').onclick = async e => {
     if (b.dataset.min) { big = { ...big, min: +b.dataset.min }; localStorage.bigMin = big.min; sel = null; draw().catch(fail); }
     if ('from' in b.dataset) { big = { ...big, uuid: b.dataset.from }; sel = null; draw().catch(fail); }
     if (b.dataset.cover) editCover(S.drives.find(x => x.uuid === b.dataset.cover));
+    if (b.dataset.finder) await api('openDrive', { uuid: b.dataset.finder });
+    if (b.dataset.eject) return ejectDrive(b.dataset.eject);
     if (b.dataset.pair) { setPair(b.dataset.pair[0], +b.dataset.pair.slice(1)); sel = null; draw().catch(fail); }
     if (b.dataset.note) { open(S.drives.find(x => x.uuid === b.dataset.note)); pane.querySelector('textarea')?.focus(); setTimeout(() => pane.querySelector('textarea')?.focus(), 150); }
     if (b.dataset.listed) { listed = CARDS.find(c => c[0] === b.dataset.listed); localStorage.listed = listed[0]; head(); }
     if (b.dataset.cards) { cards = CARDS.find(c => c[0] === b.dataset.cards); localStorage.cards = cards[0]; draw(); }
     if (b.dataset.scan) { remember(); await jump(+b.dataset.scan); }
-    if (b.dataset.m === 'del') {
-      const s = scanOf(at.scan)[1];
-      if (!await ask(L(`${d.name}의 ${day(s.at)} 기록을 지울까요?`, `Delete the ${day(s.at)} scan of ${d.name}?`), L('이 맥에 담아 둔 목록과 미리보기만 지워요. 외장하드의 파일과 메모는 그대로예요. 지운 기록은 되돌릴 수 없어요.', 'Only the list and previews saved on this Mac are deleted. Files on the drive and your notes are kept. This can’t be undone.'), L('지우기', 'Delete'))) return;
-      await api('delete', { scan: s.id });
-      kids.clear();
-      contents.clear();
-      back.length = fwd.length = 0;
-      uuid = null;
-      S = await api('state');
-      const next = S.drives.find(x => x.uuid === d.uuid) || S.drives[0];
-      if (next) open(next); else { at = { scan: null, path: [] }; sel = null; draw(); }
-    }
+    if (b.dataset.m === 'del') await deleteScan(at.scan);
+    if (b.dataset.delscan) await deleteScan(+b.dataset.delscan);
   } catch (x) { fail(x); }
 };
-document.addEventListener('click', () => { $('menu').hidden = true; });
+$('submenu').onclick = async e => {
+  e.stopPropagation();
+  const b = e.target.closest('button');
+  $('submenu').hidden = true;
+  if (!b?.dataset.delscan) return;
+  try {
+    if (await deleteScan(+b.dataset.delscan)) $('menu').hidden = true;
+  } catch (x) { fail(x); }
+};
+async function deleteScan(scanId) {
+  const [d, s] = scanOf(scanId);
+  if (!d || !s) return false;
+  if (!await ask(L(`${d.name}의 ${day(s.at)} ${clock(s.at)}\n기록을 지울까요?`, `Delete the ${day(s.at)} ${clock(s.at)}\nscan of ${d.name}?`), L('이 맥에 담아 둔 목록과 미리보기만 지워요. 외장하드의 파일과 메모는 그대로예요. 지운 기록은 되돌릴 수 없어요.', 'Only the list and previews saved on this Mac are deleted. Files on the drive and your notes are kept. This can’t be undone.'), L('지우기', 'Delete'))) return false;
+  await api('delete', { scan: s.id });
+  kids.clear();
+  contents.clear();
+  back.length = fwd.length = 0;
+  S = await api('state');
+  if (at.scan === s.id) {
+    uuid = null;
+    const next = S.drives.find(x => x.uuid === d.uuid) || S.drives[0];
+    if (next) open(next); else { at = { scan: null, path: [] }; sel = null; draw(); }
+  } else {
+    await draw();
+    drawPane(true);
+  }
+  return true;
+}
+document.addEventListener('click', () => { $('menu').hidden = true; $('submenu').hidden = true; });
+
+const ejecting = new Set();
+async function ejectDrive(id) {
+  if (ejecting.has(id)) return;
+  const d = S.drives.find(x => x.uuid === id);
+  if (!d || !d.connected || (S.job.running && S.job.uuid === id) || queued(id)) return;
+  ejecting.add(id);
+  say(L(`${d.name}을(를) 추출하는 중이에요…`, `Ejecting ${d.name}…`));
+  try {
+    await api('eject', { uuid: id });
+    S = await api('state');
+    draw();
+    say(L(`${d.name}을(를) 안전하게 추출했어요. 이제 케이블을 뽑아도 돼요.`, `Safely ejected ${d.name}. You can unplug the cable now.`), 'ok');
+  } catch (x) {
+    fail(x);
+  } finally {
+    ejecting.delete(id);
+  }
+}
 
 // ── 누르기와 키보드 ──
 async function record(id) {
@@ -1379,6 +1448,10 @@ function move(dx, dy) {
 document.addEventListener('keydown', e => {
   const cmd = e.metaKey || e.ctrlKey, box = e.target.matches('input,textarea');
   if (document.querySelector('dialog[open]')) return;
+  if (!$('submenu').hidden) {
+    if (e.key === 'Escape') $('submenu').hidden = true;
+    return;
+  }
   if (!$('menu').hidden) {
     const b = [...$('menu').querySelectorAll('button')], i = b.indexOf(document.activeElement);
     if (e.key === 'Escape') { $('menu').hidden = true; from.isConnected && from.focus(); }
