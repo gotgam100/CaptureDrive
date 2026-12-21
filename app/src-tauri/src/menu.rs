@@ -126,10 +126,10 @@ fn system_lang() {
 #[cfg(not(target_os = "macos"))]
 fn system_lang() {}
 
-/// 깃허브의 개발자의 다른 앱(DropKick) 페이지를 연다.
+/// 개발자의 다른 앱 홈페이지 페이지를 연다.
 #[tauri::command]
 pub fn more_apps() -> Result<(), String> {
-    let ok = std::process::Command::new("/usr/bin/open").arg("https://github.com/gotgam100/DropKick").status();
+    let ok = std::process::Command::new("/usr/bin/open").arg("https://yogotgam-d619a.web.app/").status();
     if ok.is_ok_and(|s| s.success()) { Ok(()) } else { Err(tl!("브라우저를 열지 못했어요.", "Couldn’t open the browser.")) }
 }
 

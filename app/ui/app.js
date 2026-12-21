@@ -1072,7 +1072,7 @@ $('export').onclick = async e => {
 // ── 설정 ──
 const TABS = [['look', L('화면', 'Display'), 'eye', '#3b82f6'], ['rec', L('기록', 'Scans'), 'rec', '#e8673f'], ['keys', L('단축키', 'Shortcuts'), 'keys', '#8b5cf6'], ['info', L('정보', 'About'), 'info', '#8e8e93']];
 const KEYS = [[L('찾기', 'Find'), '⌘F'], [L('칸, 목록, 미리보기로 보기', 'View as columns, list, grid'), '⌘1  ⌘2  ⌘3'], [L('뒤로, 앞으로', 'Back, forward'), '⌘[  ⌘]'], [L('위 폴더로', 'Enclosing folder'), '⌘↑'], [L('고른 폴더 열기', 'Open selected folder'), 'Enter'], [L('내보내기', 'Export'), '⌘E'], [L('설정', 'Settings'), '⌘,'], [L('찾기나 창 닫기', 'Close search or window'), 'Esc']];
-const STORE = 'https://github.com/gotgam100/DropKick'; // 앱에서는 menu.rs의 more_apps가 연다.
+const STORE = 'https://yogotgam-d619a.web.app/'; // 앱에서는 menu.rs의 more_apps가 연다.
 let prefs = null; // {tab, store, version, bad, news} news는 새 버전을 확인한 결과
 async function openPrefs(tab) {
   if ($('prefs').open) { if (tab) { prefs.tab = tab; drawPrefs(); } return; }
