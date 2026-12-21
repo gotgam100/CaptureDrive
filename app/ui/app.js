@@ -587,6 +587,7 @@ function action(d) {
   return d.connected ? `<button class="rec" data-rec="${esc(d.uuid)}" aria-label="${L(`${esc(d.name)} 기록`, `Scan ${esc(d.name)}`)}">${L('기록', 'Scan')}</button>` : '';
 }
 function drawAll() {
+  shown = null; // 여기서 대표 이미지를 바꾸고 드라이브를 열면 정보 칸을 새로 그린다.
   const body = $('body');
   if (shape !== 'all') { shape = 'all'; cols = []; rows = null; body.innerHTML = '<div class="ov"></div>'; }
   const list = arranged(cards), known = list.map(cap).filter(Boolean);
