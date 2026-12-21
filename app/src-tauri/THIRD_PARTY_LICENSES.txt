@@ -286,8 +286,8 @@ serde_derive_internals 0.29.1 (MIT OR Apache-2.0) https://github.com/serde-rs/se
 serde_json 1.0.157 (MIT OR Apache-2.0) https://github.com/serde-rs/json
 serde_repr 0.1.21 (MIT OR Apache-2.0) https://github.com/dtolnay/serde-repr
 servo_arc 0.5.0 (MIT OR Apache-2.0) https://github.com/servo/stylo
-syn 3.0.10 (MIT OR Apache-2.0) https://github.com/dtolnay/syn
 syn 2.0.119 (MIT OR Apache-2.0) https://github.com/dtolnay/syn
+syn 3.0.10 (MIT OR Apache-2.0) https://github.com/dtolnay/syn
 thiserror 2.0.21 (MIT OR Apache-2.0) https://github.com/dtolnay/thiserror
 thiserror-impl 2.0.21 (MIT OR Apache-2.0) https://github.com/dtolnay/thiserror
 typeid 1.0.3 (MIT OR Apache-2.0) https://github.com/dtolnay/typeid
@@ -323,9 +323,9 @@ DEALINGS IN THE SOFTWARE.
 ahash 0.8.17 (MIT OR Apache-2.0) https://github.com/tkaitchuck/ahash
 atomic-waker 1.1.2 (Apache-2.0 OR MIT) https://github.com/smol-rs/atomic-waker
 autocfg 1.5.2 (Apache-2.0 OR MIT) https://github.com/cuviper/autocfg
-base64 0.22.1 (MIT OR Apache-2.0) https://github.com/marshallpierce/rust-base64
 base64 0.21.7 (MIT OR Apache-2.0) https://github.com/marshallpierce/rust-base64
 base64 0.23.1 (MIT OR Apache-2.0) https://github.com/marshallpierce/rust-base64
+base64 0.22.1 (MIT OR Apache-2.0) https://github.com/marshallpierce/rust-base64
 bitflags 2.13.2 (MIT OR Apache-2.0) https://github.com/bitflags/bitflags
 bumpalo 3.20.4 (MIT OR Apache-2.0) https://github.com/fitzgen/bumpalo
 camino 1.2.6 (MIT OR Apache-2.0) https://github.com/camino-rs/camino
@@ -347,9 +347,9 @@ flate2 1.1.11 (MIT OR Apache-2.0) https://github.com/rust-lang/flate2-rs
 fnv 1.0.7 (Apache-2.0 / MIT) https://github.com/servo/rust-fnv
 form_urlencoded 1.2.3 (MIT OR Apache-2.0) https://github.com/servo/rust-url
 glob 0.3.4 (MIT OR Apache-2.0) https://github.com/rust-lang/glob
+hashbrown 0.14.5 (MIT OR Apache-2.0) https://github.com/rust-lang/hashbrown
 hashbrown 0.12.3 (MIT OR Apache-2.0) https://github.com/rust-lang/hashbrown
 hashbrown 0.17.2 (MIT OR Apache-2.0) https://github.com/rust-lang/hashbrown
-hashbrown 0.14.5 (MIT OR Apache-2.0) https://github.com/rust-lang/hashbrown
 heck 0.5.0 (MIT OR Apache-2.0) https://github.com/withoutboats/heck
 html5ever 0.40.1 (MIT OR Apache-2.0) https://github.com/servo/html5ever
 httparse 1.10.1 (MIT OR Apache-2.0) https://github.com/seanmonstar/httparse
@@ -748,8 +748,8 @@ serde_derive 1.0.230 (MIT OR Apache-2.0) https://github.com/serde-rs/serde
 serde_derive_internals 0.29.1 (MIT OR Apache-2.0) https://github.com/serde-rs/serde
 serde_json 1.0.157 (MIT OR Apache-2.0) https://github.com/serde-rs/json
 serde_repr 0.1.21 (MIT OR Apache-2.0) https://github.com/dtolnay/serde-repr
-syn 3.0.10 (MIT OR Apache-2.0) https://github.com/dtolnay/syn
 syn 2.0.119 (MIT OR Apache-2.0) https://github.com/dtolnay/syn
+syn 3.0.10 (MIT OR Apache-2.0) https://github.com/dtolnay/syn
 thiserror 2.0.21 (MIT OR Apache-2.0) https://github.com/dtolnay/thiserror
 thiserror-impl 2.0.21 (MIT OR Apache-2.0) https://github.com/dtolnay/thiserror
 typeid 1.0.3 (MIT OR Apache-2.0) https://github.com/dtolnay/typeid
@@ -1014,8 +1014,8 @@ DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
 
-base64 0.22.1 (MIT OR Apache-2.0) https://github.com/marshallpierce/rust-base64
 base64 0.21.7 (MIT OR Apache-2.0) https://github.com/marshallpierce/rust-base64
+base64 0.22.1 (MIT OR Apache-2.0) https://github.com/marshallpierce/rust-base64
 
 The MIT License (MIT)
 
@@ -1909,8 +1909,8 @@ DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
 
-cfb 0.10.0 (MIT) https://github.com/mdsteele/rust-cfb
 cfb 0.14.0 (MIT) https://github.com/mdsteele/rust-cfb
+cfb 0.10.0 (MIT) https://github.com/mdsteele/rust-cfb
 
 MIT License
 
@@ -3858,8 +3858,8 @@ DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
 
-dirs 7.0.0 (MIT OR Apache-2.0) https://codeberg.org/dirs/dirs-rs
 dirs 5.0.1 (MIT OR Apache-2.0) https://github.com/soc/dirs-rs
+dirs 7.0.0 (MIT OR Apache-2.0) https://codeberg.org/dirs/dirs-rs
 dirs-sys 0.4.1 (MIT OR Apache-2.0) https://github.com/dirs-dev/dirs-sys-rs
 dirs-sys 0.5.0 (MIT OR Apache-2.0) https://github.com/dirs-dev/dirs-sys-rs
 
@@ -4040,8 +4040,8 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
 ==============================================================================
 
-dirs 7.0.0 (MIT OR Apache-2.0) https://codeberg.org/dirs/dirs-rs
 dirs 5.0.1 (MIT OR Apache-2.0) https://github.com/soc/dirs-rs
+dirs 7.0.0 (MIT OR Apache-2.0) https://codeberg.org/dirs/dirs-rs
 dirs-sys 0.4.1 (MIT OR Apache-2.0) https://github.com/dirs-dev/dirs-sys-rs
 dirs-sys 0.5.0 (MIT OR Apache-2.0) https://github.com/dirs-dev/dirs-sys-rs
 
@@ -5655,8 +5655,8 @@ DEALINGS IN THE SOFTWARE.
 ==============================================================================
 
 getrandom 0.3.4 (MIT OR Apache-2.0) https://github.com/rust-random/getrandom
-getrandom 0.2.17 (MIT OR Apache-2.0) https://github.com/rust-random/getrandom
 getrandom 0.4.4 (MIT OR Apache-2.0) https://github.com/rust-random/getrandom
+getrandom 0.2.17 (MIT OR Apache-2.0) https://github.com/rust-random/getrandom
 
 Apache License
                         Version 2.0, January 2004
@@ -5893,37 +5893,6 @@ DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
 
-getrandom 0.2.17 (MIT OR Apache-2.0) https://github.com/rust-random/getrandom
-
-Copyright (c) 2018-2024 The rust-random Project Developers
-Copyright (c) 2014 The Rust Project Developers
-
-Permission is hereby granted, free of charge, to any
-person obtaining a copy of this software and associated
-documentation files (the "Software"), to deal in the
-Software without restriction, including without
-limitation the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of
-the Software, and to permit persons to whom the Software
-is furnished to do so, subject to the following
-conditions:
-
-The above copyright notice and this permission notice
-shall be included in all copies or substantial portions
-of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
-ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
-TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
-PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
-SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
-CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
-OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
-IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
-DEALINGS IN THE SOFTWARE.
-
-==============================================================================
-
 getrandom 0.4.4 (MIT OR Apache-2.0) https://github.com/rust-random/getrandom
 
 Copyright (c) 2018-2026 The rust-random Project Developers
@@ -5955,9 +5924,40 @@ DEALINGS IN THE SOFTWARE.
 
 ==============================================================================
 
+getrandom 0.2.17 (MIT OR Apache-2.0) https://github.com/rust-random/getrandom
+
+Copyright (c) 2018-2024 The rust-random Project Developers
+Copyright (c) 2014 The Rust Project Developers
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+==============================================================================
+
+hashbrown 0.14.5 (MIT OR Apache-2.0) https://github.com/rust-lang/hashbrown
 hashbrown 0.12.3 (MIT OR Apache-2.0) https://github.com/rust-lang/hashbrown
 hashbrown 0.17.2 (MIT OR Apache-2.0) https://github.com/rust-lang/hashbrown
-hashbrown 0.14.5 (MIT OR Apache-2.0) https://github.com/rust-lang/hashbrown
 
 Copyright (c) 2016 Amanieu d'Antras
 
